@@ -1,0 +1,1212 @@
+[
+ {
+  "code": "001",
+  "country_name": "Fransa",
+  "country": "France"
+ },
+ {
+  "code": "003",
+  "country_name": "Hollanda",
+  "country": "Netherlands"
+ },
+ {
+  "code": "004",
+  "country_name": "Almanya",
+  "country": "Germany"
+ },
+ {
+  "code": "005",
+  "country_name": "İtalya",
+  "country": "Italy"
+ },
+ {
+  "code": "006",
+  "country_name": "Birleşik Krallık",
+  "country": "United Kingdom"
+ },
+ {
+  "code": "007",
+  "country_name": "İrlanda",
+  "country": "Ireland"
+ },
+ {
+  "code": "008",
+  "country_name": "Danimarka",
+  "country": "Denmark"
+ },
+ {
+  "code": "009",
+  "country_name": "Yunanistan",
+  "country": "Greece"
+ },
+ {
+  "code": "010",
+  "country_name": "Portekiz",
+  "country": "Portugal"
+ },
+ {
+  "code": "011",
+  "country_name": "İspanya",
+  "country": "Spain"
+ },
+ {
+  "code": "017",
+  "country_name": "Belçika",
+  "country": "Belgium"
+ },
+ {
+  "code": "018",
+  "country_name": "Lüksemburg",
+  "country": "Luxembourg"
+ },
+ {
+  "code": "021",
+  "country_name": "Ceuta",
+  "country": null
+ },
+ {
+  "code": "023",
+  "country_name": "Melilla",
+  "country": null
+ },
+ {
+  "code": "024",
+  "country_name": "İzlanda",
+  "country": "Iceland"
+ },
+ {
+  "code": "028",
+  "country_name": "Norveç",
+  "country": "Norway"
+ },
+ {
+  "code": "030",
+  "country_name": "İsveç",
+  "country": "Sweden"
+ },
+ {
+  "code": "032",
+  "country_name": "Finlandiya",
+  "country": "Finland"
+ },
+ {
+  "code": "037",
+  "country_name": "Liechtenstein",
+  "country": "Liechtenstein"
+ },
+ {
+  "code": "038",
+  "country_name": "Avusturya",
+  "country": "Austria"
+ },
+ {
+  "code": "039",
+  "country_name": "İsviçre",
+  "country": "Switzerland"
+ },
+ {
+  "code": "041",
+  "country_name": "Faroe Adaları",
+  "country": "Faroe Islands"
+ },
+ {
+  "code": "043",
+  "country_name": "Andorra",
+  "country": "Andorra"
+ },
+ {
+  "code": "044",
+  "country_name": "Cebelitarık",
+  "country": "Gibraltar"
+ },
+ {
+  "code": "045",
+  "country_name": "Vatikan",
+  "country": "Holy See (Vatican City State)"
+ },
+ {
+  "code": "046",
+  "country_name": "Malta",
+  "country": "Malta"
+ },
+ {
+  "code": "047",
+  "country_name": "San Marino",
+  "country": "San Marino"
+ },
+ {
+  "code": "052",
+  "country_name": "Türkiye",
+  "country": "Türkiye"
+ },
+ {
+  "code": "053",
+  "country_name": "Estonya",
+  "country": "Estonia"
+ },
+ {
+  "code": "054",
+  "country_name": "Letonya",
+  "country": "Latvia"
+ },
+ {
+  "code": "055",
+  "country_name": "Litvanya",
+  "country": "Lithuania"
+ },
+ {
+  "code": "060",
+  "country_name": "Polonya",
+  "country": "Poland"
+ },
+ {
+  "code": "061",
+  "country_name": "Çek Cumhuriyeti",
+  "country": "Czech Republic"
+ },
+ {
+  "code": "063",
+  "country_name": "Slovakya",
+  "country": "Slovakia"
+ },
+ {
+  "code": "064",
+  "country_name": "Macaristan",
+  "country": "Hungary"
+ },
+ {
+  "code": "066",
+  "country_name": "Romanya",
+  "country": "Romania"
+ },
+ {
+  "code": "068",
+  "country_name": "Bulgaristan",
+  "country": "Bulgaria"
+ },
+ {
+  "code": "070",
+  "country_name": "Arnavutluk",
+  "country": "Albania"
+ },
+ {
+  "code": "072",
+  "country_name": "Ukrayna",
+  "country": "Ukraine"
+ },
+ {
+  "code": "073",
+  "country_name": "Beyaz Rusya",
+  "country": "Belarus"
+ },
+ {
+  "code": "074",
+  "country_name": "Moldavya",
+  "country": "Moldova, Republic of"
+ },
+ {
+  "code": "075",
+  "country_name": "Rusya Federasyonu",
+  "country": "Russian Federation"
+ },
+ {
+  "code": "076",
+  "country_name": "Gürcistan",
+  "country": "Georgia"
+ },
+ {
+  "code": "077",
+  "country_name": "Ermenistan",
+  "country": "Armenia"
+ },
+ {
+  "code": "078",
+  "country_name": "Azerbaycan",
+  "country": "Azerbaijan"
+ },
+ {
+  "code": "079",
+  "country_name": "Kazakistan",
+  "country": "Kazakhstan"
+ },
+ {
+  "code": "080",
+  "country_name": "Türkmenistan",
+  "country": "Turkmenistan"
+ },
+ {
+  "code": "081",
+  "country_name": "Özbekistan",
+  "country": "Uzbekistan"
+ },
+ {
+  "code": "082",
+  "country_name": "Tacikistan",
+  "country": "Tajikistan"
+ },
+ {
+  "code": "083",
+  "country_name": "Kırgızistan",
+  "country": "Kyrgyzstan"
+ },
+ {
+  "code": "084",
+  "country_name": "Çeçen Cumhuriyeti",
+  "country": null
+ },
+ {
+  "code": "085",
+  "country_name": "Dağıstan Cumhuriyeti",
+  "country": null
+ },
+ {
+  "code": "086",
+  "country_name": "Tataristan",
+  "country": null
+ },
+ {
+  "code": "087",
+  "country_name": "Yakutistan",
+  "country": null
+ },
+ {
+  "code": "091",
+  "country_name": "Slovenya",
+  "country": "Slovenia"
+ },
+ {
+  "code": "092",
+  "country_name": "Hırvatistan",
+  "country": "Croatia"
+ },
+ {
+  "code": "093",
+  "country_name": "Bosna Hersek",
+  "country": "Bosnia and Herzegovina"
+ },
+ {
+  "code": "095",
+  "country_name": "Kosova",
+  "country": "Kosovo"
+ },
+ {
+  "code": "096",
+  "country_name": "Makedonya",
+  "country": "Macedonia"
+ },
+ {
+  "code": "097",
+  "country_name": "Karadağ",
+  "country": "Montenegro"
+ },
+ {
+  "code": "098",
+  "country_name": "Sırbistan",
+  "country": "Serbia"
+ },
+ {
+  "code": "204",
+  "country_name": "Fas",
+  "country": "Morocco"
+ },
+ {
+  "code": "208",
+  "country_name": "Cezayir",
+  "country": "Algeria"
+ },
+ {
+  "code": "212",
+  "country_name": "Tunus",
+  "country": "Tunisia"
+ },
+ {
+  "code": "216",
+  "country_name": "Libya",
+  "country": "Libya"
+ },
+ {
+  "code": "220",
+  "country_name": "Mısır",
+  "country": "Egypt"
+ },
+ {
+  "code": "224",
+  "country_name": "Sudan",
+  "country": "Sudan"
+ },
+ {
+  "code": "228",
+  "country_name": "Moritanya",
+  "country": "Mauritania"
+ },
+ {
+  "code": "232",
+  "country_name": "Mali",
+  "country": "Mali"
+ },
+ {
+  "code": "236",
+  "country_name": "Burkina Faso",
+  "country": "Burkina Faso"
+ },
+ {
+  "code": "240",
+  "country_name": "Nijer",
+  "country": "Niger"
+ },
+ {
+  "code": "244",
+  "country_name": "Çad",
+  "country": "Chad"
+ },
+ {
+  "code": "247",
+  "country_name": "Cape Verde",
+  "country": "Cape Verde"
+ },
+ {
+  "code": "248",
+  "country_name": "Senegal",
+  "country": "Senegal"
+ },
+ {
+  "code": "252",
+  "country_name": "Gambiya",
+  "country": "Gambia"
+ },
+ {
+  "code": "257",
+  "country_name": "Gine-Bissau",
+  "country": "Guinea-Bissau"
+ },
+ {
+  "code": "260",
+  "country_name": "Gine",
+  "country": "Guinea"
+ },
+ {
+  "code": "264",
+  "country_name": "Sierra Leone",
+  "country": "Sierra Leone"
+ },
+ {
+  "code": "268",
+  "country_name": "Liberya",
+  "country": "Liberia"
+ },
+ {
+  "code": "272",
+  "country_name": "Fildişi Sahili",
+  "country": "Ivory Coast"
+ },
+ {
+  "code": "276",
+  "country_name": "Gana",
+  "country": "Ghana"
+ },
+ {
+  "code": "280",
+  "country_name": "Togo",
+  "country": "Togo"
+ },
+ {
+  "code": "284",
+  "country_name": "Benin",
+  "country": "Benin"
+ },
+ {
+  "code": "288",
+  "country_name": "Nijerya",
+  "country": "Nigeria"
+ },
+ {
+  "code": "302",
+  "country_name": "Kamerun",
+  "country": "Cameroon"
+ },
+ {
+  "code": "306",
+  "country_name": "Orta Afrika Cumhuriyeti",
+  "country": "Central African Republic"
+ },
+ {
+  "code": "310",
+  "country_name": "Ekvator Ginesi",
+  "country": "Equatorial Guinea"
+ },
+ {
+  "code": "311",
+  "country_name": "Sao Tome",
+  "country": "Sao Tome and Principe"
+ },
+ {
+  "code": "314",
+  "country_name": "Gabon",
+  "country": "Gabon"
+ },
+ {
+  "code": "318",
+  "country_name": "Kongo",
+  "country": "Congo"
+ },
+ {
+  "code": "322",
+  "country_name": "Kongo Demokratik Cumhuriyeti",
+  "country": "Congo, The Democratic Republic of the"
+ },
+ {
+  "code": "324",
+  "country_name": "Ruanda",
+  "country": "Rwanda"
+ },
+ {
+  "code": "328",
+  "country_name": "Burundi",
+  "country": "Burundi"
+ },
+ {
+  "code": "329",
+  "country_name": "St. Helena Ve Bağlantıları",
+  "country": "Saint Helena, Ascension and Tristan da Cunha"
+ },
+ {
+  "code": "330",
+  "country_name": "Angola",
+  "country": "Angola"
+ },
+ {
+  "code": "334",
+  "country_name": "Etiyopya",
+  "country": "Ethiopia"
+ },
+ {
+  "code": "336",
+  "country_name": "Eritre",
+  "country": "Eritrea"
+ },
+ {
+  "code": "338",
+  "country_name": "Cibuti",
+  "country": "Djibouti"
+ },
+ {
+  "code": "342",
+  "country_name": "Somali",
+  "country": "Somalia"
+ },
+ {
+  "code": "346",
+  "country_name": "Kenya",
+  "country": "Kenya"
+ },
+ {
+  "code": "350",
+  "country_name": "Uganda",
+  "country": "Uganda"
+ },
+ {
+  "code": "352",
+  "country_name": "Tanzanya",
+  "country": "Tanzania"
+ },
+ {
+  "code": "355",
+  "country_name": "Seyşeller",
+  "country": "Seychelles"
+ },
+ {
+  "code": "357",
+  "country_name": "İngiliz Hint Okyanusu Toprakları",
+  "country": "British Indian Ocean Territory"
+ },
+ {
+  "code": "366",
+  "country_name": "Mozambik",
+  "country": "Mozambique"
+ },
+ {
+  "code": "370",
+  "country_name": "Madagaskar",
+  "country": "Madagascar"
+ },
+ {
+  "code": "373",
+  "country_name": "Mauritius",
+  "country": "Mauritius"
+ },
+ {
+  "code": "375",
+  "country_name": "Komorlar",
+  "country": "Comoros"
+ },
+ {
+  "code": "377",
+  "country_name": "Mayotte",
+  "country": "Mayotte"
+ },
+ {
+  "code": "378",
+  "country_name": "Zambiya",
+  "country": "Zambia"
+ },
+ {
+  "code": "382",
+  "country_name": "Zimbabve",
+  "country": "Zimbabwe"
+ },
+ {
+  "code": "386",
+  "country_name": "Malavi",
+  "country": "Malawi"
+ },
+ {
+  "code": "388",
+  "country_name": "Güney Afrika",
+  "country": "South Africa"
+ },
+ {
+  "code": "389",
+  "country_name": "Namibia",
+  "country": "Namibia"
+ },
+ {
+  "code": "391",
+  "country_name": "Botswana",
+  "country": "Botswana"
+ },
+ {
+  "code": "393",
+  "country_name": "Svaziland",
+  "country": "Swaziland"
+ },
+ {
+  "code": "395",
+  "country_name": "Lesotho",
+  "country": "Lesotho"
+ },
+ {
+  "code": "400",
+  "country_name": "ABD",
+  "country": "United States"
+ },
+ {
+  "code": "404",
+  "country_name": "Kanada",
+  "country": "Canada"
+ },
+ {
+  "code": "406",
+  "country_name": "Grönland",
+  "country": "Greenland"
+ },
+ {
+  "code": "408",
+  "country_name": "St. Pierre ve Miquelon",
+  "country": "Saint Pierre and Miquelon"
+ },
+ {
+  "code": "412",
+  "country_name": "Meksika",
+  "country": "Mexico"
+ },
+ {
+  "code": "413",
+  "country_name": "Bermuda",
+  "country": "Bermuda"
+ },
+ {
+  "code": "416",
+  "country_name": "Guatemala",
+  "country": "Guatemala"
+ },
+ {
+  "code": "421",
+  "country_name": "Belize",
+  "country": "Belize"
+ },
+ {
+  "code": "424",
+  "country_name": "Honduras",
+  "country": "Honduras"
+ },
+ {
+  "code": "428",
+  "country_name": "El Salvador",
+  "country": "El Salvador"
+ },
+ {
+  "code": "432",
+  "country_name": "Nikaragua",
+  "country": "Nicaragua"
+ },
+ {
+  "code": "436",
+  "country_name": "Kosta Rika",
+  "country": "Costa Rica"
+ },
+ {
+  "code": "442",
+  "country_name": "Panama",
+  "country": "Panama"
+ },
+ {
+  "code": "446",
+  "country_name": "Anguilla",
+  "country": "Anguilla"
+ },
+ {
+  "code": "448",
+  "country_name": "Küba",
+  "country": "Cuba"
+ },
+ {
+  "code": "449",
+  "country_name": "Santa Kitts ve Nevis",
+  "country": "Saint Kitts and Nevis"
+ },
+ {
+  "code": "452",
+  "country_name": "Haiti",
+  "country": "Haiti"
+ },
+ {
+  "code": "453",
+  "country_name": "Bahama Adaları",
+  "country": "Bahamas"
+ },
+ {
+  "code": "454",
+  "country_name": "Turks and Caicos Adaları",
+  "country": "Turks and Caicos Islands"
+ },
+ {
+  "code": "456",
+  "country_name": "Dominik Cumhuriyeti",
+  "country": "Dominican Republic"
+ },
+ {
+  "code": "457",
+  "country_name": "ABD Virjin Adaları",
+  "country": "Virgin Islands, U.S."
+ },
+ {
+  "code": "459",
+  "country_name": "Antigua ve Bermuda",
+  "country": "Antigua and Barbuda"
+ },
+ {
+  "code": "460",
+  "country_name": "Dominika",
+  "country": "Dominica"
+ },
+ {
+  "code": "463",
+  "country_name": "Cayman Adaları",
+  "country": "Cayman Islands"
+ },
+ {
+  "code": "464",
+  "country_name": "Jamaika",
+  "country": "Jamaica"
+ },
+ {
+  "code": "465",
+  "country_name": "Santa Lucia",
+  "country": "Saint Lucia"
+ },
+ {
+  "code": "467",
+  "country_name": "Santa Vincent ve Grenadines",
+  "country": "Saint Vincent and the Grenadines"
+ },
+ {
+  "code": "468",
+  "country_name": "İngiliz Virjin Adaları",
+  "country": "Virgin Islands, British"
+ },
+ {
+  "code": "469",
+  "country_name": "Barbados",
+  "country": "Barbados"
+ },
+ {
+  "code": "470",
+  "country_name": "Montserrat",
+  "country": "Montserrat"
+ },
+ {
+  "code": "472",
+  "country_name": "Trinidad ve Tobago",
+  "country": "Trinidad and Tobago"
+ },
+ {
+  "code": "473",
+  "country_name": "Grenada",
+  "country": "Grenada"
+ },
+ {
+  "code": "474",
+  "country_name": "Arbuba",
+  "country": "Aruba"
+ },
+ {
+  "code": "478",
+  "country_name": "Hollanda Antilleri",
+  "country": null
+ },
+ {
+  "code": "480",
+  "country_name": "Kolombiya",
+  "country": "Colombia"
+ },
+ {
+  "code": "484",
+  "country_name": "Venezuela",
+  "country": "Venezuela, Bolivarian Republic of"
+ },
+ {
+  "code": "488",
+  "country_name": "Guyana",
+  "country": "Guyana"
+ },
+ {
+  "code": "492",
+  "country_name": "Surinam",
+  "country": "Suriname"
+ },
+ {
+  "code": "500",
+  "country_name": "Ekvador",
+  "country": "Ecuador"
+ },
+ {
+  "code": "504",
+  "country_name": "Peru",
+  "country": "Peru"
+ },
+ {
+  "code": "508",
+  "country_name": "Brezilya",
+  "country": "Brazil"
+ },
+ {
+  "code": "512",
+  "country_name": "Şili",
+  "country": "Chile"
+ },
+ {
+  "code": "516",
+  "country_name": "Bolivya",
+  "country": "Bolivia, Plurinational State of"
+ },
+ {
+  "code": "520",
+  "country_name": "Paraguay",
+  "country": "Paraguay"
+ },
+ {
+  "code": "524",
+  "country_name": "Uruguay",
+  "country": "Uruguay"
+ },
+ {
+  "code": "528",
+  "country_name": "Arjantin",
+  "country": "Argentina"
+ },
+ {
+  "code": "529",
+  "country_name": "Falkland Adaları",
+  "country": "Falkland Islands (Malvinas)"
+ },
+ {
+  "code": "600",
+  "country_name": "Güney Kıbrıs",
+  "country": "Cyprus"
+ },
+ {
+  "code": "601",
+  "country_name": "Kuzey Kıbrıs TC",
+  "country": null
+ },
+ {
+  "code": "604",
+  "country_name": "Lübnan",
+  "country": "Lebanon"
+ },
+ {
+  "code": "608",
+  "country_name": "Suriye",
+  "country": "Syria"
+ },
+ {
+  "code": "612",
+  "country_name": "Irak",
+  "country": "Iraq"
+ },
+ {
+  "code": "616",
+  "country_name": "İran",
+  "country": "Iran"
+ },
+ {
+  "code": "624",
+  "country_name": "İsrail",
+  "country": "Israel"
+ },
+ {
+  "code": "625",
+  "country_name": "Filistin",
+  "country": "Palestinian Territory, Occupied"
+ },
+ {
+  "code": "626",
+  "country_name": "Doğu Timor",
+  "country": "Timor-Leste"
+ },
+ {
+  "code": "628",
+  "country_name": "Ürdün",
+  "country": "Jordan"
+ },
+ {
+  "code": "632",
+  "country_name": "Suudi Arabistan",
+  "country": "Saudi Arabia"
+ },
+ {
+  "code": "636",
+  "country_name": "Kuveyt",
+  "country": "Kuwait"
+ },
+ {
+  "code": "640",
+  "country_name": "Bahreyn",
+  "country": "Bahrain"
+ },
+ {
+  "code": "644",
+  "country_name": "Katar",
+  "country": "Qatar"
+ },
+ {
+  "code": "647",
+  "country_name": "Birleşik Arap Emirlikleri",
+  "country": "United Arab Emirates"
+ },
+ {
+  "code": "648",
+  "country_name": "Dubai",
+  "country": null
+ },
+ {
+  "code": "649",
+  "country_name": "Umman",
+  "country": "Oman"
+ },
+ {
+  "code": "653",
+  "country_name": "Yemen",
+  "country": "Yemen"
+ },
+ {
+  "code": "660",
+  "country_name": "Afganistan",
+  "country": "Afghanistan"
+ },
+ {
+  "code": "662",
+  "country_name": "Pakistan",
+  "country": "Pakistan"
+ },
+ {
+  "code": "664",
+  "country_name": "Hindistan",
+  "country": "India"
+ },
+ {
+  "code": "666",
+  "country_name": "Bangladeş",
+  "country": "Bangladesh"
+ },
+ {
+  "code": "667",
+  "country_name": "Maldiv Adaları",
+  "country": "Maldives"
+ },
+ {
+  "code": "669",
+  "country_name": "Sri Lanka",
+  "country": "Sri Lanka"
+ },
+ {
+  "code": "672",
+  "country_name": "Nepal",
+  "country": "Nepal"
+ },
+ {
+  "code": "675",
+  "country_name": "Bhutan",
+  "country": "Bhutan"
+ },
+ {
+  "code": "676",
+  "country_name": "Myanmar",
+  "country": "Myanmar"
+ },
+ {
+  "code": "680",
+  "country_name": "Tayland",
+  "country": "Thailand"
+ },
+ {
+  "code": "684",
+  "country_name": "Laos",
+  "country": "Lao Peoples Democratic Republic"
+ },
+ {
+  "code": "690",
+  "country_name": "Vietnam",
+  "country": "Vietnam"
+ },
+ {
+  "code": "696",
+  "country_name": "Kamboçya",
+  "country": "Cambodia"
+ },
+ {
+  "code": "700",
+  "country_name": "Endonezya",
+  "country": "Indonesia"
+ },
+ {
+  "code": "701",
+  "country_name": "Malezya",
+  "country": "Malaysia"
+ },
+ {
+  "code": "703",
+  "country_name": "Brunei",
+  "country": "Brunei Darussalam"
+ },
+ {
+  "code": "706",
+  "country_name": "Singapur",
+  "country": "Singapore"
+ },
+ {
+  "code": "708",
+  "country_name": "Filipinler",
+  "country": "Philippines"
+ },
+ {
+  "code": "716",
+  "country_name": "Moğolistan",
+  "country": "Mongolia"
+ },
+ {
+  "code": "720",
+  "country_name": "Çin",
+  "country": "China"
+ },
+ {
+  "code": "724",
+  "country_name": "Kuzey Kore",
+  "country": "Korea, Democratic Peoples Republic of"
+ },
+ {
+  "code": "728",
+  "country_name": "Güney Kore",
+  "country": "Korea, Republic of"
+ },
+ {
+  "code": "732",
+  "country_name": "Japonya",
+  "country": "Japan"
+ },
+ {
+  "code": "736",
+  "country_name": "Tayvan",
+  "country": "Taiwan"
+ },
+ {
+  "code": "740",
+  "country_name": "Hong Kong",
+  "country": "Hong Kong"
+ },
+ {
+  "code": "743",
+  "country_name": "Makao",
+  "country": "Macao"
+ },
+ {
+  "code": "800",
+  "country_name": "Avustralya",
+  "country": "Australia"
+ },
+ {
+  "code": "801",
+  "country_name": "Papua-Yeni Gine",
+  "country": "Papua New Guinea"
+ },
+ {
+  "code": "803",
+  "country_name": "Nauru",
+  "country": "Nauru"
+ },
+ {
+  "code": "804",
+  "country_name": "Yeni Zelanda",
+  "country": "New Zealand"
+ },
+ {
+  "code": "806",
+  "country_name": "Solomon Adalary",
+  "country": "Solomon Islands"
+ },
+ {
+  "code": "807",
+  "country_name": "Tuvalu",
+  "country": "Tuvalu"
+ },
+ {
+  "code": "809",
+  "country_name": "Yeni Kaledonya",
+  "country": "New Caledonia"
+ },
+ {
+  "code": "811",
+  "country_name": "Wallis ve Futuna Adaları",
+  "country": "Wallis and Futuna"
+ },
+ {
+  "code": "812",
+  "country_name": "Kiribati",
+  "country": "Kiribati"
+ },
+ {
+  "code": "813",
+  "country_name": "Pitcairn",
+  "country": "Pitcairn"
+ },
+ {
+  "code": "815",
+  "country_name": "Fiji",
+  "country": "Fiji"
+ },
+ {
+  "code": "816",
+  "country_name": "Vanuatu",
+  "country": "Vanuatu"
+ },
+ {
+  "code": "817",
+  "country_name": "Tonga",
+  "country": "Tonga"
+ },
+ {
+  "code": "819",
+  "country_name": "Batı Samoa",
+  "country": "Samoa"
+ },
+ {
+  "code": "820",
+  "country_name": "Kuzey Mariana Adaları",
+  "country": "Northern Mariana Islands"
+ },
+ {
+  "code": "822",
+  "country_name": "Fransız Polinezyası",
+  "country": "French Polynesia"
+ },
+ {
+  "code": "823",
+  "country_name": "Mikronezya",
+  "country": "Micronesia, Federated States of"
+ },
+ {
+  "code": "824",
+  "country_name": "Marshall Adaları",
+  "country": "Marshall Islands"
+ },
+ {
+  "code": "825",
+  "country_name": "Palau Adaları",
+  "country": "Palau"
+ },
+ {
+  "code": "830",
+  "country_name": "Amerikan Samoası",
+  "country": "American Samoa"
+ },
+ {
+  "code": "831",
+  "country_name": "Guam",
+  "country": "Guam"
+ },
+ {
+  "code": "832",
+  "country_name": "ABD Minor Outlying Adaları",
+  "country": "United States Minor Outlying Islands"
+ },
+ {
+  "code": "833",
+  "country_name": "Kokos Adaları",
+  "country": "Cocos (Keeling) Islands"
+ },
+ {
+  "code": "834",
+  "country_name": "Christmas Adaları",
+  "country": "Christmas Island"
+ },
+ {
+  "code": "835",
+  "country_name": "Heard ve McDonald Adaları",
+  "country": "Heard Island and McDonald Islands"
+ },
+ {
+  "code": "836",
+  "country_name": "Norfolk Adası",
+  "country": "Norfolk Island"
+ },
+ {
+  "code": "837",
+  "country_name": "Cook Adaları",
+  "country": "Cook Islands"
+ },
+ {
+  "code": "838",
+  "country_name": "Niue",
+  "country": "Niue"
+ },
+ {
+  "code": "839",
+  "country_name": "Tokelau",
+  "country": "Tokelau"
+ },
+ {
+  "code": "891",
+  "country_name": "Antarktika",
+  "country": "Antarctica"
+ },
+ {
+  "code": "892",
+  "country_name": "Bouvet Adası",
+  "country": "Bouvet Island"
+ },
+ {
+  "code": "893",
+  "country_name": "Güney Georgia ve Sandwich Adaları",
+  "country": "South Georgia and the South Sandwich Islands"
+ },
+ {
+  "code": "894",
+  "country_name": "Fransız Güney Toprakları",
+  "country": "French Southern Territories"
+ },
+ {
+  "code": "958",
+  "country_name": "Bilinemeyen Ülke Ve Topraklar",
+  "country": null
+ }
+]

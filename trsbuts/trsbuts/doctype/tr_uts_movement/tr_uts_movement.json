@@ -1,0 +1,409 @@
+{
+ "actions": [],
+ "autoname": "format:UTS-{YYYY}-{#####}",
+ "creation": "2026-12-01 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "movement_type",
+  "company",
+  "posting_date",
+  "column_break_status",
+  "status",
+  "reference_doctype",
+  "reference_name",
+  "amended_from",
+  "section_party",
+  "party_type",
+  "party",
+  "institution_no",
+  "column_break_party",
+  "tax_id",
+  "manufacturer_institution_no",
+  "consumption_institution_no",
+  "service_institution_no",
+  "section_document",
+  "document_no",
+  "customs_declaration_no",
+  "free_sample",
+  "column_break_document",
+  "import_country",
+  "import_date",
+  "service_contract",
+  "section_reason",
+  "reason",
+  "other_reason",
+  "column_break_reason",
+  "hek_type",
+  "other_description",
+  "section_person",
+  "first_name",
+  "last_name",
+  "identity_type",
+  "newborn",
+  "column_break_person",
+  "tc_identity_no",
+  "foreign_identity_no",
+  "passport_no",
+  "person_identifier",
+  "section_inventory",
+  "inventory_date",
+  "column_break_inventory",
+  "last_calibration_date",
+  "last_maintenance_date",
+  "section_items",
+  "items",
+  "note"
+ ],
+ "fields": [
+  {
+   "fieldname": "movement_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Bildirim Türü",
+   "options": "Üretim\nİthalat\nYetkili Bayi ile İthalat\nVerme\nKozmetik Firmaya Verme\nAlma\nÜTS'de Tanımsız Yere Verme\nÜTS'de Tanımsız Yerden İade Alma\nKullanım\nTüketiciye Verme\nTüketiciden İade Alma\nGeçici Kullanıma Verme\nKullanımdan Alma\nYeniden İşleme\nİhracat\nMahrecine İade Etme\nHEK / Zayiat\nGeri Çekme Verme\nGeri Çekme Alma\nIslah / Düzeltici Faaliyet\nİmha / Bertaraf\nHastanın Vücudundan Çıkarma\nEnvanter\nTüketim\nHizmet Sunum",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Şirket",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "İşlem Tarihi (GIT)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "Taslak",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Durum",
+   "no_copy": 1,
+   "options": "Taslak\nKuyrukta\nGönderildi\nKısmen Gönderildi\nHata\nİptal Edildi",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Kaynak Belge Türü",
+   "no_copy": 1,
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "in_standard_filter": 1,
+   "label": "Kaynak Belge",
+   "no_copy": 1,
+   "options": "reference_doctype",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "TR UTS Movement",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_party",
+   "fieldtype": "Section Break",
+   "label": "Karşı Taraf"
+  },
+  {
+   "fieldname": "party_type",
+   "fieldtype": "Link",
+   "label": "Taraf Türü",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Dynamic Link",
+   "label": "Taraf",
+   "options": "party_type"
+  },
+  {
+   "description": "Verme/geri çekme vermede alan kurum (KUN), almada gönderen kurum (GKK).",
+   "fieldname": "institution_no",
+   "fieldtype": "Int",
+   "label": "Kurum No (KUN / GKK)"
+  },
+  {
+   "fieldname": "column_break_party",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tax_id",
+   "fieldtype": "Data",
+   "label": "Vergi Kimlik No (VKN)"
+  },
+  {
+   "fieldname": "manufacturer_institution_no",
+   "fieldtype": "Int",
+   "label": "Üretici/İthalatçı Kurum No (UIK)"
+  },
+  {
+   "fieldname": "consumption_institution_no",
+   "fieldtype": "Int",
+   "label": "Tüketim Yapılan Kurum No (TYK)"
+  },
+  {
+   "fieldname": "service_institution_no",
+   "fieldtype": "Int",
+   "label": "Hizmeti Sunan Kurum (HSK)"
+  },
+  {
+   "fieldname": "section_document",
+   "fieldtype": "Section Break",
+   "label": "Belge"
+  },
+  {
+   "fieldname": "document_no",
+   "fieldtype": "Data",
+   "label": "Belge / Sözleşme No (BNO)"
+  },
+  {
+   "fieldname": "customs_declaration_no",
+   "fieldtype": "Data",
+   "label": "Gümrük Beyanname No (GBN)",
+   "length": 16
+  },
+  {
+   "fieldname": "free_sample",
+   "fieldtype": "Check",
+   "label": "Bedelsiz Numune (BEN)"
+  },
+  {
+   "fieldname": "column_break_document",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "import_country",
+   "fieldtype": "Link",
+   "label": "İthal Edildiği Ülke (IEU)",
+   "options": "TR UTS Country"
+  },
+  {
+   "fieldname": "import_date",
+   "fieldtype": "Date",
+   "label": "İthalat Tarihi (ITT)"
+  },
+  {
+   "fieldname": "service_contract",
+   "fieldtype": "Link",
+   "label": "Hizmet Sözleşmesi",
+   "options": "TR UTS Service Contract"
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:in_list([\"İmha / Bertaraf\", \"Hastanın Vücudundan Çıkarma\", \"HEK / Zayiat\"], doc.movement_type)",
+   "fieldname": "section_reason",
+   "fieldtype": "Section Break",
+   "label": "Gerekçe / Tür"
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Select",
+   "label": "Gerekçe (GRK)",
+   "options": "\nDIGER\nDOKU_UYUMSUZLUGU\nGERI_CAGIRMA\nGONULLU_GERI_CEKME\nHASTANIN_VUCUDUNDAN_CIKARILMIS\nKULLANIM_OMRUNU_DOLDURMASI\nKURUM_KARARI\nREVIZYON\nSAHTE_KACAK\nSON_KULLANMA_TARIHI_GECMIS\nTASIMA_VE_SAKLAMA_KOSULLARI_BOZULMUS"
+  },
+  {
+   "fieldname": "other_reason",
+   "fieldtype": "Data",
+   "label": "Diğer Gerekçe Açıklaması (DGA)",
+   "length": 50
+  },
+  {
+   "fieldname": "column_break_reason",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "hek_type",
+   "fieldtype": "Select",
+   "label": "HEK / Zayiat Türü (TUR)",
+   "options": "\nHEK\nDOGAL_AFET\nYANGIN\nCALINMA\nSTOK_DUZELTME\nDIGER"
+  },
+  {
+   "fieldname": "other_description",
+   "fieldtype": "Data",
+   "label": "Diğer Tür Açıklaması (DTA)",
+   "length": 50
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:in_list([\"Kullanım\", \"Tüketiciye Verme\", \"Geçici Kullanıma Verme\", \"Hastanın Vücudundan Çıkarma\"], doc.movement_type)",
+   "fieldname": "section_person",
+   "fieldtype": "Section Break",
+   "label": "Hasta / Tüketici"
+  },
+  {
+   "fieldname": "first_name",
+   "fieldtype": "Data",
+   "label": "Ad (HAA / TUA)",
+   "length": 50
+  },
+  {
+   "fieldname": "last_name",
+   "fieldtype": "Data",
+   "label": "Soyad (HAS / TUS)",
+   "length": 50
+  },
+  {
+   "fieldname": "identity_type",
+   "fieldtype": "Select",
+   "label": "Kimlik Bilgisi Türü (TUR)",
+   "options": "\nTC_KIMLIK_NUMARASI_VAR\nYABANCI_KIMLIK_NUMARASI_VAR\nPASAPORT_NUMARASI_VAR\nYUPASS_NUMARASI_VAR\nKIMLIGI_BELIRSIZ\nDIGER"
+  },
+  {
+   "fieldname": "newborn",
+   "fieldtype": "Check",
+   "label": "Yeni Doğan (YDM)"
+  },
+  {
+   "fieldname": "column_break_person",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tc_identity_no",
+   "fieldtype": "Data",
+   "label": "T.C. Kimlik No (TKN)",
+   "length": 11
+  },
+  {
+   "fieldname": "foreign_identity_no",
+   "fieldtype": "Data",
+   "label": "Yabancı Kimlik No (YKN)",
+   "length": 11
+  },
+  {
+   "fieldname": "passport_no",
+   "fieldtype": "Data",
+   "label": "Pasaport No (PAN)",
+   "length": 20
+  },
+  {
+   "fieldname": "person_identifier",
+   "fieldtype": "Data",
+   "label": "Kişi Tanımlayıcı No (KTN)",
+   "length": 20
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:doc.movement_type=='Envanter'",
+   "fieldname": "section_inventory",
+   "fieldtype": "Section Break",
+   "label": "Envanter"
+  },
+  {
+   "fieldname": "inventory_date",
+   "fieldtype": "Date",
+   "label": "Envanter Edinme Tarihi (ENT)"
+  },
+  {
+   "fieldname": "column_break_inventory",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_calibration_date",
+   "fieldtype": "Date",
+   "label": "Son Kalibrasyon Tarihi (KAT)"
+  },
+  {
+   "fieldname": "last_maintenance_date",
+   "fieldtype": "Date",
+   "label": "Son Bakım Tarihi (SBT)"
+  },
+  {
+   "fieldname": "section_items",
+   "fieldtype": "Section Break",
+   "label": "Tekil Ürünler"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Tekil Ürünler",
+   "options": "TR UTS Movement Item",
+   "reqd": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "note",
+   "fieldtype": "Small Text",
+   "label": "Not"
+  }
+ ],
+ "is_submittable": 1,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-01 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Trsbuts",
+ "name": "TR UTS Movement",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User"
+  }
+ ],
+ "search_fields": "movement_type,reference_name,party",
+ "show_name_in_global_search": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "movement_type",
+ "track_changes": 1
+}

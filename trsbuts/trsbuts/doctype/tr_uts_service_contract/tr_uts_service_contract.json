@@ -1,0 +1,149 @@
+{
+ "actions": [],
+ "autoname": "field:contract_no",
+ "creation": "2026-12-01 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "customer",
+  "hospital_institution_no",
+  "contract_name",
+  "column_break_dates",
+  "contract_no",
+  "start_date",
+  "end_date",
+  "status",
+  "service_areas",
+  "section_equipment",
+  "equipment"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Şirket",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Sağlık Tesisi (Müşteri)",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "customer.uts_institution_no",
+   "fetch_if_empty": 1,
+   "fieldname": "hospital_institution_no",
+   "fieldtype": "Int",
+   "label": "Sağlık Tesisi ÜTS Kurum No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "contract_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Sözleşme Adı"
+  },
+  {
+   "fieldname": "column_break_dates",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "ÜTS'de onaylanmış hizmet sunum sözleşmesinin numarası (sözleşme ÜTS arayüzünde eklenir).",
+   "fieldname": "contract_no",
+   "fieldtype": "Data",
+   "label": "ÜTS Sözleşme No (BNO)",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Başlangıç",
+   "reqd": 1
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Bitiş",
+   "reqd": 1
+  },
+  {
+   "default": "Aktif",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Durum",
+   "options": "Aktif\nSona Erdi\nFeshedildi"
+  },
+  {
+   "fieldname": "service_areas",
+   "fieldtype": "Small Text",
+   "label": "Hizmet Alanları"
+  },
+  {
+   "fieldname": "section_equipment",
+   "fieldtype": "Section Break",
+   "label": "Demirbaş Cihazlar (Hizmet Sunum)"
+  },
+  {
+   "fieldname": "equipment",
+   "fieldtype": "Table",
+   "label": "Cihazlar",
+   "options": "TR UTS Service Contract Equipment"
+  }
+ ],
+ "is_submittable": 0,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-01 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Trsbuts",
+ "name": "TR UTS Service Contract",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "contract_name",
+ "track_changes": 1
+}

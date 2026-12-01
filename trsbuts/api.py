@@ -1,401 +1,250 @@
-import requests
-from trsbuts.ActionNotificationService import ActionNotificationService
-from trsbuts.InquiringService import InquiringService
-from trsbuts.QueryCompanyService import QueryCompanyService
-from trsbuts.SearchProductDefinitionService import SearchProductDefinitionService
+"""Whitelisted endpoints used by the forms (buttons) and by other apps."""
+
+import json
 
 import frappe
-from frappe.model.document import Document
+from frappe import _
+from frappe.utils import cint
+
+from trsbuts.constants import COMPANY_SETTINGS_DOCTYPE, PENDING_INCOMING_DOCTYPE
+from trsbuts.InquiringService import InquiringService
+from trsbuts.PackageService import PackageService
+from trsbuts.QueryCompanyService import QueryCompanyService
+from trsbuts.SearchProductDefinitionService import SearchProductDefinitionService
+from trsbuts.UTSConnection import UTSConnection
+from trsbuts.UTSRepository import UTSRepository
+from trsbuts.UTSResponse import UTSError
+
+
+def _company_from(doc=None, company=None) -> str:
+	if doc:
+		doc = json.loads(doc) if isinstance(doc, str) else doc
+		company = doc.get("company_name") or doc.get("company") or doc.get("name")
+	return company or frappe.defaults.get_user_default("Company")
+
+
+def _uts_call(fn, *args, **kwargs):
+	try:
+		return fn(*args, **kwargs)
+	except UTSError as e:
+		frappe.throw(str(e), title=_("ÜTS"))
+
+
+# -- company settings ---------------------------------------------------------------------------------
+@frappe.whitelist(methods=["POST"])
+def test_integration(company: str, test: str = "real", token: str | None = None) -> str:
+	"""Check a token with Firma Sorgulama on the company's own tax number."""
+	frappe.only_for("System Manager")
+	use_test = test == "test"
+	if token and set(token) != {"*"}:
+		connection = UTSConnection.for_token(company, use_test, token)
+	else:
+		connection = UTSConnection.get(company, use_test)
+	tax_id = frappe.db.get_value("Company", company, "tax_id")
+	if not tax_id:
+		frappe.throw(_("Şirketin vergi numarası boş."))
+	firms = _uts_call(QueryCompanyService(connection).firmasorgula, vrg=tax_id)
+	if not firms:
+		return _("Bağlantı başarılı, ancak {0} vergi numarasıyla ÜTS'de firma bulunamadı.").format(tax_id)
+	return _("Bağlantı başarılı: {0}").format(
+		", ".join(f"{f.get('UNV') or f.get('GAD')} ({f.get('KRN')})" for f in firms)
+	)
+
+
+@frappe.whitelist(methods=["POST"])
+def fill_institution_no(doc=None, company: str | None = None):
+	company = _company_from(doc, company)
+	frappe.only_for("System Manager")
+	tax_id = frappe.db.get_value("Company", company, "tax_id")
+	firms = _uts_call(QueryCompanyService(company=company).active_branches, tax_id)
+	if len(firms) == 1:
+		frappe.db.set_value(COMPANY_SETTINGS_DOCTYPE, company, "uts_institution_no", firms[0].get("KRN"))
+		return firms[0].get("KRN")
+	_show_branches(firms)
+
+
+def _show_branches(firms: list[dict]):
+	if not firms:
+		frappe.throw(_("Vergi numarası ÜTS'de kayıtlı değil."))
+	frappe.msgprint(
+		msg=[[f.get("KRN"), f.get("UNV") or f.get("GAD"), f.get("DRM")] for f in firms],
+		title=_("Birden fazla aktif şube – kurum numarasını seçip girin"),
+		as_table=True,
+	)
+
+
+# -- parties ------------------------------------------------------------------------------------------
+@frappe.whitelist(methods=["POST"])
+def lookup_party(doctype: str, name: str):
+	if doctype not in ("Customer", "Supplier", "Lead"):
+		frappe.throw(_("Desteklenmeyen belge türü"))
+	doc = frappe.get_doc(doctype, name)
+	doc.check_permission("write")
+	tax_id = doc.get("tax_id")
+	if not tax_id:
+		frappe.throw(_("Önce vergi numarasını girin."))
+	firms = _uts_call(QueryCompanyService().active_branches, tax_id)
+	field = "tr_uts_organization_no" if doctype == "Lead" else "uts_institution_no"
+	if len(firms) == 1:
+		doc.db_set(field, str(firms[0].get("KRN")))
+		return firms[0]
+	_show_branches(firms)
+
+
+# -- items and batches --------------------------------------------------------------------------------
+@frappe.whitelist(methods=["POST"])
+def fetch_item_product(item_code: str):
+	item = frappe.get_doc("Item", item_code)
+	item.check_permission("write")
+	info = UTSRepository().item_info(item_code)
+	if not info.product_number:
+		frappe.throw(_("Ürün numarası (UNO) ya da GTIN/EAN barkodu yok."))
+	result = _uts_call(SearchProductDefinitionService().urunsorgula, info.product_number)
+	if str(result.get("sonuc")) != "1":
+		frappe.throw(_("{0} ürün numarası ÜTS'de bulunamadı.").format(info.product_number))
+	if result.get("urunTipi") == "SISTEM_ISLEM_PAKETI" and not item.uts_system_pack:
+		item.db_set("uts_system_pack", 1)
+	if not item.uts_tracked:
+		item.db_set("uts_tracked", 1)
+	return result
+
+
+@frappe.whitelist(methods=["POST"])
+def refresh_batch(batch: str):
+	"""Tekil ürün, bildirim, askıdaki ve sistem dışına çıkan kayıtlarını Batch tablolarına getir."""
+	b = frappe.get_doc("Batch", batch)
+	b.check_permission("write")
+	repo = UTSRepository()
+	uno = repo.item_info(b.item).product_number
+	lno = repo.lot_number(b.name)
+	if not uno:
+		frappe.throw(_("{0} için ÜTS ürün numarası yok.").format(b.item))
+	q = InquiringService()
+	unit = _uts_call(q.tekil_urun, uno, lno=lno)
+	tables = {
+		"individual_product": [unit] if isinstance(unit, dict) else (unit or []),
+		"notification": list(_uts_call(lambda: list(q.bildirimler(uno=uno, lno=lno)))),
+		"pending_individual_product": list(_uts_call(lambda: list(q.askidakiler(uno=uno, lno=lno)))),
+		"individual_product_out_of_the_system": list(
+			_uts_call(lambda: list(q.sistem_disina_cikan(uno=uno, lno=lno)))
+		),
+	}
+	for field, rows in tables.items():
+		b.set(field, [])
+		meta = frappe.get_meta(b.meta.get_field(field).options)
+		for row in rows:
+			b.append(field, {k.lower(): v for k, v in row.items() if meta.has_field(k.lower())})
+	b.flags.ignore_links = True
+	b.flags.ignore_validate_update_after_submit = True
+	b.save()
+	return {k: len(v) for k, v in tables.items()}
+
+
+# -- pending incoming (alma / geri çekme alma bekleyenler) ------------------------------------------------
+@frappe.whitelist(methods=["POST"])
+def sync_pending_incoming(doc=None, company: str | None = None) -> int:
+	company = _company_from(doc, company)
+	q = InquiringService(company=company)
+	frappe.db.delete(PENDING_INCOMING_DOCTYPE, {"company": company})
+	meta = frappe.get_meta(PENDING_INCOMING_DOCTYPE)
+	count = 0
+	for kind, iterator in (
+		("Verme", q.kabul_edilecekler()),
+		("Geri Çekme Verme", q.kabul_edilecek_geri_cekilmisler()),
+	):
+		for row in _uts_call(lambda it=iterator: list(it)):
+			values = {k.lower(): v for k, v in row.items() if meta.has_field(k.lower())}
+			if not values.get("bid") or frappe.db.exists(PENDING_INCOMING_DOCTYPE, values["bid"]):
+				continue
+			d = frappe.get_doc(
+				{"doctype": PENDING_INCOMING_DOCTYPE, "notification_kind": kind, "company": company, **values}
+			)
+			d.flags.ignore_links = True
+			d.insert(ignore_permissions=True)
+			count += 1
+	return count
+
+
+@frappe.whitelist(methods=["POST"])
+def decline_incoming(name: str):
+	"""Almak İstemiyorum olarak işaretle (3.4.15)."""
+	d = frappe.get_doc(PENDING_INCOMING_DOCTYPE, name)
+	d.check_permission("write")
+	_uts_call(InquiringService(company=d.get("company")).almak_istemiyorum, d.bid)
+	frappe.delete_doc(PENDING_INCOMING_DOCTYPE, name, ignore_permissions=True)
+
+
+@frappe.whitelist(methods=["POST"])
+def sync_declined_lists(doc=None, company: str | None = None) -> dict:
+	company = _company_from(doc, company)
+	q = InquiringService(company=company)
+	result = {}
+	for doctype, iterator in (
+		("TR UTS Declined Outgoing Delivery Notification", q.alinmak_istenmeyen_vermelerim()),
+		("TR UTS Incoming Notifications Declined", q.almak_istemedigim_vermeler()),
+	):
+		rows = _uts_call(lambda it=iterator: list(it))
+		frappe.db.delete(doctype)
+		meta = frappe.get_meta(doctype)
+		for row in rows:
+			values = {k.lower(): v for k, v in row.items() if meta.has_field(k.lower())}
+			if not values.get("bid") or frappe.db.exists(doctype, values["bid"]):
+				continue
+			d = frappe.get_doc({"doctype": doctype, **values})
+			d.flags.ignore_links = True
+			d.insert(ignore_permissions=True)
+		result[doctype] = len(rows)
+	return result
+
+
+# -- generic access for other apps / power users ----------------------------------------------------------
+QUERY_METHODS = {
+	"tekil_urun",
+	"tekil_urun_essiz_kimlik",
+	"uretici_tekil_urunler",
+	"sistem_disina_cikan",
+	"askidakiler",
+	"bildirimler",
+	"kabul_edilecekler",
+	"kabul_edilecek_tekil_urun",
+	"kabul_edilecek_geri_cekilmisler",
+	"tekil_urun_kaynagi",
+	"piyasaya_arz_bilgisi",
+	"bildirim_detay",
+	"ayrintili_tekil_urun",
+	"ayrintili_bildirim",
+	"eksik_almalar",
+}
 
 
 @frappe.whitelist()
-def test_integration(test, testtoken):
-    company = frappe.defaults.get_user_default("Company")
-    servicepath = "/UTS/rest/kurum/firmaSorgula"
-    # Replace with the correct URL
-    url = ""
-    if test == "real":
-        url = frappe.db.get_single_value("TR UTS Integration Settings", "server")
-    if test == "test":
-        url = frappe.db.get_single_value("TR UTS Integration Settings", "testserver")
-
-    # her web servis çağrısının başlık (header) kısmına utsToken etiketiyle sistem token’ının değerini eklemelidir
-    headers = dict(utsToken=testtoken)
-    headers['Content-Type'] = frappe.db.get_single_value("TR UTS Integration Settings", "contenttype")
-
-    servicedata = dict(VRG=frappe.db.get_value("Company", company, "tax_id"))
-
-    _requesturl = url + servicepath
-
-    s = requests.Session()
-    s.headers.update(headers)
-    # Web servislerin tamamında HTTP request method olarak “POST” metodu kullanılmaktadır.
-    response = s.post(_requesturl, servicedata)
-
-    return response.text
+def query(method: str, company: str | None = None, criteria: str | dict | None = None):
+	"""Run any ÜTS query service (spec 3.4) by name, e.g. method='bildirim_detay', criteria={'bid': '...'}."""
+	frappe.only_for(("System Manager", "Stock Manager"))
+	if method not in QUERY_METHODS:
+		frappe.throw(_("Bilinmeyen sorgu: {0}").format(method))
+	criteria = json.loads(criteria) if isinstance(criteria, str) else (criteria or {})
+	result = _uts_call(getattr(InquiringService(company=company), method), **criteria)
+	return (
+		list(result) if hasattr(result, "__iter__") and not isinstance(result, dict | list | str) else result
+	)
 
 
-@frappe.whitelist()
-def create_importnotification_via_purchasereceipt(name):
-    main_doctype = "Purchase Receipt"
-    purchasereceipt = frappe.get_doc(main_doctype, name)
-    for item in frappe.get_all(
-            purchasereceipt.get_table_field_doctype("items"),
-            filters={
-                'parent': name,
-                'parentfield': 'items',
-                'parenttype': main_doctype
-            }):
-        if item.barcode is not None:
-            product_number = item.barcode
-        else:
-            product_number = get_barcode_of_item(item.item_code)
-        if get_urun_by_uno(product_number):
-            _supplier_address: Document = frappe.get_doc("Address", purchasereceipt.supplier_address)
-            imported_country = frappe.get_doc("TR UTS Country Reference Code",
-                                              _supplier_address.country
-                                              ).get("EDI XML Reference Code")
-            origin_country = frappe.get_doc("TR UTS Country Reference Code",
-                                            item.country_of_origin
-                                            ).get("EDI XML Reference Code")
-            ans = ActionNotificationService()
-            if item.serial_no is not None or item.serial_no != "":
-                item_serial = frappe.get_doc("Serial No", item.serial_no)
-                batch = frappe.get_doc("Batch", item_serial.batch_no)
-                d: dict = ans.ithalat_ekle(
-                    uno=product_number,
-                    lno=str.strip(batch.get("vendor_batch")),
-                    sno=item_serial.serial_no,
-                    urt=batch.get("manufacturing_date"),
-                    skt=batch.get("expiry_date"),
-                    itt=purchasereceipt.posting_date,
-                    udi="",
-                    ieu=imported_country,
-                    meu=origin_country,
-                    gbn=purchasereceipt.supplier_delivery_note,
-                    sip="",
-                    kus="",
-                    gtk="")
+PACKAGE_METHODS = {"ekle", "sil", "getir", "gelen_paket_okundu", "gelen_paket_getir", "gelen_paketler"}
 
-            else:
-                batch = frappe.get_doc("Batch", item.batch_no)
-                d: dict = ans.ithalat_ekle(
-                    uno=product_number,
-                    lno=str.strip(batch.get("vendor_batch")),
-                    urt=batch.get("manufacturing_date"),
-                    skt=batch.get("expiry_date"),
-                    itt=purchasereceipt.posting_date,
-                    adt=item.received_qty,
-                    udi="",
-                    ieu=imported_country,
-                    meu=origin_country,
-                    gbn=purchasereceipt.supplier_delivery_note,
-                    sip="",
-                    kus="",
-                    gtk="")
-    return ""
+
+@frappe.whitelist(methods=["POST"])
+def package(method: str, company: str | None = None, args: str | dict | None = None):
+	"""Paket (PTS) servisleri (spec 3.5)."""
+	frappe.only_for(("System Manager", "Stock Manager"))
+	if method not in PACKAGE_METHODS:
+		frappe.throw(_("Bilinmeyen paket işlemi: {0}").format(method))
+	args = json.loads(args) if isinstance(args, str) else (args or {})
+	return _uts_call(getattr(PackageService(company=company), method), **args)
 
 
 @frappe.whitelist()
-def refresh_all_items():
-    _doctype = "Item"
-    for item in frappe.get_all(
-            _doctype,
-            filters={
-                'disabled': 0,
-                'is_stock_item': 1,
-                'has_batch_no': 1,
-                'has_serial_no': 0
-            },
-            fields={
-                "name"
-            }):
-        i: Document = frappe.get_doc(_doctype, item.get("name"))
-        for barcode in frappe.get_all(
-                i.get_table_field_doctype("barcodes"),
-                filters={
-                    'parent': i.name,
-                    'parentfield': 'barcodes',
-                    'parenttype': _doctype,
-                    'barcode_type': 'EAN'
-                },
-                fields={
-                    "barcode"
-                }):
-            if get_urun_by_uno(barcode.get("barcode")):
-                for batch in frappe.get_all(
-                        "Batch",
-                        filters={
-                            'item': i.name,
-                            'vendor_batch': ["not in", None]
-                        },
-                        fields={
-                            "name",
-                            "vendor_batch"
-                        }):
-                    get_tekilurun_by_batch(batch.get("name"), batch.get("vendor_batch"))
-                    get_sistemdisitekilurun_by_batch(batch.get("name"), batch.get("vendor_batch"))
-                    get_askidakitekilurun_by_batch(batch.get("name"), batch.get("vendor_batch"))
-                    get_bildirim_by_batch(batch.get("name"), batch.get("vendor_batch"))
-
-
-@frappe.whitelist()
-def get_utsid_by_taxid(vrg):
-    object_name = "Vergi No"
-    q = QueryCompanyService()
-    firma: list = q.firmasorgula(vrg=vrg)
-    if len(firma) == 1:
-        return firma[0].get('KRN')
-    if len(firma) == 0:
-        frappe.throw(
-            title='Hata',
-            msg=object_name + ' ÜTS\'de kayıtlı değildir.'
-        )
-    if len(firma) > 1:
-        branches: list = list()
-        for branch in firma:
-            if branch.get('DRM') == 'AKTIF':
-                branchlist: list = list()
-                branchlist.append(branch.get('KRN'))
-                branchlist.append(branch.get('GAD'))
-                branches.append(branchlist)
-        frappe.msgprint(
-            msg=branches,
-            title='Aktif şubeler',
-            as_table=True,
-            as_list=False
-        )
-
-
-@frappe.whitelist()
-def get_urun_by_uno(urun_numarasi):
-    q = SearchProductDefinitionService()
-    urun: dict = q.urunsorgula(uno=urun_numarasi)
-    if urun.get("sonuc") == 1:
-        return False
-    return True
-
-
-@frappe.whitelist()
-def get_tekilurun_by_batch(batch, vendor_batch):
-    object_name = "Tekil Ürün"
-    _doctype = "Batch"
-    b: Document = frappe.get_doc(_doctype, batch)
-    q = InquiringService()
-    if b.vendor_batch == "":
-        b.vendor_batch = vendor_batch
-    d: dict = q.tekilurunsorgula(uno=get_barcode_of_item(b.item), lno=str.strip(b.vendor_batch))
-    individual: dict = dict()
-    try:
-        individual = d.get("SNC")[0]
-    except IndexError:
-        # frappe.throw(
-        #     title='Hata',
-        #     msg=object_name + ' ÜTS\'de kayıtlı değildir.'
-        # )
-        return ""
-    if len(individual) == 0:
-        return ""
-    table_field = "individual_product"
-    clear_child_table_of_doc(_doctype, b, table_field)
-    lowerdict: dict = dict()
-    for key in individual.keys():
-        lowerdict[key.lower()] = individual.get(key)
-
-    b.append("individual_product", lowerdict)
-    b.save()
-    return ""
-
-
-@frappe.whitelist()
-def get_sistemdisitekilurun_by_batch(batch, vendor_batch):
-    object_name = "Sistem Dışına Çıkan Tekil Ürün"
-    _doctype = "Batch"
-    b = frappe.get_doc(_doctype, batch)
-    q = InquiringService()
-    if b.vendor_batch == "":
-        b.vendor_batch = vendor_batch
-    d: dict = q.tekilurunsistemdisinacikansorgula(uno=get_barcode_of_item(b.item), lno=str.strip(b.vendor_batch))
-    individuals: dict = dict()
-    try:
-        individuals = d.get("SNC")
-    except IndexError:
-        # frappe.throw(
-        #     title='Hata',
-        #     msg=object_name + ' ÜTS\'de kayıtlı değildir.'
-        # )
-        return ""
-    if len(individuals) == 0:
-        return ""
-    table_field = "individual_product_out_of_the_system"
-    refill_child_table_of_doc(b, _doctype, table_field, individuals)
-    return ""
-
-
-@frappe.whitelist()
-def get_askidakitekilurun_by_batch(batch, vendor_batch):
-    object_name = "Askıdaki Tekil Ürün"
-    _doctype = "Batch"
-    b: Document = frappe.get_doc(_doctype, batch)
-    q = InquiringService()
-    if b.vendor_batch == "":
-        b.vendor_batch = vendor_batch
-    d: dict = q.vermebildirimaskidakilersorgula(uno=get_barcode_of_item(b.item), lno=str.strip(b.vendor_batch))
-    individuals: dict = dict()
-    try:
-        individuals = d.get("SNC")
-    except IndexError:
-        # frappe.throw(
-        #     title='Hata',
-        #     msg=object_name + ' ÜTS\'de kayıtlı değildir.'
-        # )
-        return ""
-    if len(individuals) == 0:
-        return ""
-    table_field = "pending_individual_product"
-    refill_child_table_of_doc(b, _doctype, table_field, individuals)
-    return ""
-
-
-@frappe.whitelist()
-def get_bildirim_by_batch(batch, vendor_batch):
-    object_name = "Bildirim"
-    _doctype = "Batch"
-    b: Document = frappe.get_doc(_doctype, batch)
-    q = InquiringService()
-    if b.vendor_batch == "":
-        b.vendor_batch = vendor_batch
-    d: dict = q.bildirimsorgula(uno=get_barcode_of_item(b.item), lno=str.strip(b.vendor_batch))
-    individuals: dict = dict()
-    try:
-        individuals = d.get("SNC")
-    except IndexError:
-        # frappe.throw(
-        #     title='Hata',
-        #     msg=object_name + ' ÜTS\'de kayıtlı değildir.'
-        # )
-        return ""
-    if len(individuals) == 0:
-        return ""
-    table_field = "notification"
-    refill_child_table_of_doc(b, _doctype, table_field, individuals)
-    return ""
-
-
-@frappe.whitelist()
-def get_all_declinedoutgoingdeliverynotifications():
-    object_name = "Alınmak İstenmeyen Verme Bildirimlerim"
-    q = InquiringService()
-    d: dict = q.alinmakistenmeyenvermebildirimlerimsorgula()
-
-    notifications = d.get("SNC").get("LST")
-    if len(notifications) == 0:
-        # frappe.throw(
-        #     title='Hata',
-        #     msg=object_name + ' ÜTS\'de kayıtlı değildir.'
-        # )
-        return ""
-    _doctype = "TR UTS Declined Outgoing Delivery Notification"
-    refill_doctype_table(_doctype, notifications)
-    return ""
-
-
-@frappe.whitelist()
-def get_all_incomingnotificationsdeclined():
-    object_name = "Almak İstemediğim Verme Bildirimleri"
-    q = InquiringService()
-    d: dict = q.almakistemedigimvermebildirimlerisorgula()
-
-    notifications = d.get("SNC").get("LST")
-    if len(notifications) == 0:
-        # frappe.throw(
-        #     title='Hata',
-        #     msg=object_name + ' ÜTS\'de kayıtlı değildir.'
-        # )
-        return ""
-    _doctype = "TR UTS Incoming Notifications Declined"
-    refill_doctype_table(_doctype, notifications)
-    return ""
-
-
-@frappe.whitelist()
-def get_all_individualproductstobeaccepted():
-    object_name = "Kabul Edilecek Tekil Ürün"
-    q = InquiringService()
-    d: dict = q.bildirimalmabekleyenlersorgula()
-
-    notifications = d.get("SNC")
-    if len(notifications) == 0:
-        # frappe.throw(
-        #     title='Hata',
-        #     msg=object_name + ' ÜTS\'de kayıtlı değildir.'
-        # )
-        return ""
-    _doctype = "TR UTS Individual Product to be Accepted"
-    refill_doctype_table(_doctype, notifications.get("LST"))
-    return ""
-
-
-def refill_doctype_table(doctype: str, entries: dict):
-    for n in frappe.get_list(doctype):
-        frappe.delete_doc_if_exists(doctype=doctype, name=n.get('name'))
-    for entry in entries:
-        lowerdict: dict = dict(doctype=doctype)
-        for key in entry.keys():
-            lowerdict[key.lower()] = entry.get(key)
-        # create a new document
-        doc = frappe.get_doc(lowerdict)
-        doc.insert()
-
-
-def clear_child_table_of_doc(doctype: str, document: Document, table_field: str):
-    for child in frappe.get_all(
-            document.get_table_field_doctype(table_field),
-            filters={
-                'parent': document.name,
-                'parentfield': table_field,
-                'parenttype': doctype
-            }):
-        frappe.delete_doc(
-            document.get_table_field_doctype(table_field),
-            child.name,
-            delete_permanently=True)
-    document.save()
-
-
-def fill_child_table_of_doc(document: Document, table_field: str, entries: dict):
-    lowerdict: dict = dict()
-    for entry in entries:
-        for key in entry.keys():
-            lowerdict[key.lower()] = entry.get(key)
-
-        document.append(table_field, lowerdict)
-    document.save()
-
-
-def refill_child_table_of_doc(document: Document, doctype: str, table_field: str, entries: dict, ):
-    clear_child_table_of_doc(doctype, document, table_field)
-    fill_child_table_of_doc(document, table_field, entries)
-
-
-def get_barcode_of_item(name):
-    i = frappe.get_doc("Item", name)
-    l: list = frappe.get_all(
-        i.get_table_field_doctype("barcodes"),
-        filters={
-            'parent': name,
-            'parentfield': 'barcodes',
-            'parenttype': 'Item',
-            'barcode_type': 'EAN'
-        },
-        fields={
-            "barcode"
-        })
-    if len(l) == 0:
-        # frappe.throw(
-        #     title='Hata',
-        #     msg='Sisteminizde Birincil Ürün Numarası kayıtlı değildir.'
-        # )
-        return ""
-    else:
-        return l[0].get('barcode')
+def find_company(
+	vrg: str | None = None, krn: str | None = None, unv: str | None = None, mrs: str | None = None
+):
+	return _uts_call(QueryCompanyService().firmasorgula, vrg=vrg, krn=cint(krn) or None, unv=unv, mrs=mrs)

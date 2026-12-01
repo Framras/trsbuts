@@ -1,45 +1,23 @@
+"""Facade for 3.6 Firma Sorgulama Servisi."""
+
 from trsbuts.UTSConnection import UTSConnection
 
 
 class QueryCompanyService:
-    def __init__(self):
-        self._servicepath = "/UTS/rest/kurum"
+	path = "/UTS/rest/kurum/firmaSorgula"
 
-    # FİRMA SORGULAMA SERVİSİ
-    # Firmaların MERSİS numarası, vergi numarası, ÇKYS numarası ve/ya firma unvanı ile firma tanımlayıcı numarası
-    # içeren firma bilgilerini sorgulamasını sağlayan servistir.
-    def firmasorgula(self, mrs="", vrg="", unv="", krn="", cky=""):
-        parametercheck = False
-        servicedata = "{"
-        if mrs != "":
-            servicedata = servicedata + "\"MRS\":\"" + mrs + "\""
-            parametercheck = True
-        if vrg != "":
-            if parametercheck:
-                servicedata = servicedata + ","
-            servicedata = servicedata + "\"VRG\":\"" + vrg + "\""
-            parametercheck = True
-        if unv != "":
-            if parametercheck:
-                servicedata = servicedata + ","
-            servicedata = servicedata + "\"UNV\":\"" + unv + "\","
-            parametercheck = True
-        if krn != "":
-            if parametercheck:
-                servicedata = servicedata + ","
-            servicedata = servicedata + "\"KRN\":" + krn
-            parametercheck = True
-        if cky != "":
-            if parametercheck:
-                servicedata = servicedata + ","
-            servicedata = servicedata + "\"CKY\":\"" + cky + "\""
-            parametercheck = True
+	def __init__(self, connection: UTSConnection | None = None, company: str | None = None):
+		self._connection = connection or UTSConnection.get(company)
 
-        if parametercheck:
-            c: UTSConnection = UTSConnection()
-            return c.connect(
-                self._servicepath + "/firmaSorgula",
-                servicedata + "}"
-            )
-        else:
-            return ""
+	def firmasorgula(self, mrs=None, vrg=None, unv=None, krn=None, cky=None) -> list[dict]:
+		criteria = {"MRS": mrs, "VRG": vrg, "UNV": unv, "KRN": int(krn) if krn else None, "CKY": cky}
+		criteria = {k: v for k, v in criteria.items() if v not in (None, "")}
+		if not criteria:
+			return []
+		result = self._connection.query(self.path, criteria).result
+		if isinstance(result, dict):
+			result = [result]
+		return result or []
+
+	def active_branches(self, vrg: str) -> list[dict]:
+		return [f for f in self.firmasorgula(vrg=vrg) if (f.get("DRM") or "AKTIF") == "AKTIF"]
