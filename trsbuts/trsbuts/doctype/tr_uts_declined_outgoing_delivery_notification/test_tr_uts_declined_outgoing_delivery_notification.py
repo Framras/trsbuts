@@ -4,5 +4,6 @@
 # import frappe
 import unittest
 
+
 class TestTRUTSDeclinedOutgoingDeliveryNotification(unittest.TestCase):
 	pass

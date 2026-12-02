@@ -1,216 +1,139 @@
+"""Facade for ÜTS sorgulama servisleri (spec 3.4). Offset queries return lazy iterators."""
+
 from trsbuts.UTSConnection import UTSConnection
+from trsbuts.UTSOffsetIterator import UTSOffsetIterator
+
+ROOT = "/UTS/uh/rest"
 
 
 class InquiringService:
-    # SORGULAMA SERVİSLERİ
-    def __init__(self):
-        self._servicepath = "/UTS/uh/rest"
+	def __init__(self, connection: UTSConnection | None = None, company: str | None = None):
+		self._connection = connection or UTSConnection.get(company)
 
-    # Tekil Ürün Sorgula
-    # Kurum/firma üzerindeki tekil ürünleri sorgular.
-    def tekilurunsorgula(self, uno: str, lno="", sno=""):
-        parametercheck = False
-        servicedata = "{"
-        if uno != "":
-            servicedata = servicedata + "\"UNO\":\"" + uno + "\""
-            parametercheck = True
-        if lno != "":
-            if parametercheck:
-                servicedata = servicedata + ","
-            servicedata = servicedata + "\"LNO\":\"" + lno + "\""
-            parametercheck = True
-        if sno != "":
-            if parametercheck:
-                servicedata = servicedata + ","
-            servicedata = servicedata + "\"SNO\":\"" + sno + "\","
-            parametercheck = True
+	@staticmethod
+	def _criteria(**kwargs) -> dict:
+		return {k.upper(): v for k, v in kwargs.items() if v not in (None, "")}
 
-        if parametercheck:
-            c: UTSConnection = UTSConnection()
-            return c.connect(
-                self._servicepath + "/tekilUrun/sorgula",
-                servicedata + "}"
-            )
-        else:
-            return ""
+	# 3.4.1 Tekil Ürün Sorgula
+	def tekil_urun(self, uno: str, lno: str | None = None, sno: str | None = None):
+		return self._connection.query(
+			f"{ROOT}/tekilUrun/sorgula", self._criteria(uno=uno, lno=lno, sno=sno)
+		).result
 
-    # Üretici/İthalatçı Sistemin Dışına Çıkmış Tekil Ürün Sorgula
-    # Kurum/firma sistem dışına çıkan tekil ürünleri ve bu tekil ürünlere yapılan bildirimleri sorgular.
-    def tekilurunsistemdisinacikansorgula(self, uno: str, lno="", sno="", san=1):
-        parametercheck = False
-        servicedata = "{"
-        if uno != "":
-            servicedata = servicedata + "\"UNO\":\"" + uno + "\""
-            parametercheck = True
-        if lno != "":
-            if parametercheck:
-                servicedata = servicedata + ","
-            servicedata = servicedata + "\"LNO\":\"" + lno + "\""
-            parametercheck = True
-        if sno != "":
-            if parametercheck:
-                servicedata = servicedata + ","
-            servicedata = servicedata + "\"SNO\":\"" + sno + "\","
-            parametercheck = True
-        if san > 0:
-            if parametercheck:
-                servicedata = servicedata + ","
-            servicedata = servicedata + "\"SAN\":" + str(san)
-            parametercheck = True
+	def tekil_urun_essiz_kimlik(self, udi: str):
+		return self._connection.query(f"{ROOT}/tekilUrun/sorgula/essizKimlik", {"UDI": udi}).result
 
-        if parametercheck:
-            c: UTSConnection = UTSConnection()
-            return c.connect(
-                self._servicepath + "/bildirim/ureticiIthalatci/tekilUrun/sistemDisinaCikan/sorgula",
-                servicedata + "}"
-            )
-        else:
-            return ""
+	# 3.4.2 Üretici/İthalatçı Tekil Ürün Sorgula
+	def uretici_tekil_urunler(self, uno=None, lno=None, sno=None) -> UTSOffsetIterator:
+		return UTSOffsetIterator(
+			self._connection,
+			f"{ROOT}/tekilUrun/uretici/sorgula/offset",
+			self._criteria(uno=uno, lno=lno, sno=sno),
+		)
 
-    # Askıdaki Tekil Ürün Sorgula
-    # Kurum/firmanın verme bildirimi yapıp, karşı kurum/firmanın alma bildirimi yapmadığı tekil ürünleri sorgular.
-    def vermebildirimaskidakilersorgula(self, uno: str, kun="", lno="", sno="", san=1):
-        parametercheck = False
-        servicedata = "{"
-        if str(kun) != "":
-            servicedata = servicedata + "\"KUN\":" + str(kun)
-            parametercheck = True
-        if uno != "":
-            if parametercheck:
-                servicedata = servicedata + ","
-            servicedata = servicedata + "\"UNO\":\"" + uno + "\""
-            parametercheck = True
-        if lno != "":
-            if parametercheck:
-                servicedata = servicedata + ","
-            servicedata = servicedata + "\"LNO\":\"" + lno + "\""
-            parametercheck = True
-        if sno != "":
-            if parametercheck:
-                servicedata = servicedata + ","
-            servicedata = servicedata + "\"SNO\":\"" + sno + "\","
-            parametercheck = True
-        if san != 1:
-            if parametercheck:
-                servicedata = servicedata + ","
-            servicedata = servicedata + "\"SAN\":" + str(san)
-            parametercheck = True
+	# 3.4.3 Üretici/İthalatçı Sistemin Dışına Çıkmış Tekil Ürün Sorgula
+	def sistem_disina_cikan(self, uno=None, lno=None, sno=None) -> UTSOffsetIterator:
+		return UTSOffsetIterator(
+			self._connection,
+			f"{ROOT}/bildirim/ureticiIthalatci/tekilUrun/sistemDisinaCikan/sorgula/offset",
+			self._criteria(uno=uno, lno=lno, sno=sno),
+		)
 
-        if parametercheck:
-            c: UTSConnection = UTSConnection()
-            return c.connect(
-                self._servicepath + "/bildirim/verme/askidakiler",
-                servicedata + "}"
-            )
-        else:
-            return ""
+	# 3.4.4 Askıdaki Tekil Ürün Sorgula (verme yapılmış, alma yapılmamış)
+	def askidakiler(self, kun=None, uno=None, lno=None, sno=None, bno=None) -> UTSOffsetIterator:
+		return UTSOffsetIterator(
+			self._connection,
+			f"{ROOT}/bildirim/verme/askidakiler/offset",
+			self._criteria(kun=kun, uno=uno, lno=lno, sno=sno, bno=bno),
+		)
 
-    # Kabul Edilecek Tekil Ürün Sorgula
-    # Kurum/firma kendisine yapılan verme bildirimlerini sorgular/alma yapabileceği bildirimleri listeler.
-    def bildirimalmabekleyenlersorgula(self, gkk="", bno="", uno="", bid="", san=0):
-        parametercheck = False
-        servicedata = "{"
-        if str(gkk) != "":
-            servicedata = servicedata + "\"GKK\":" + str(gkk)
-            parametercheck = True
-        if bno != "":
-            if parametercheck:
-                servicedata = servicedata + ","
-            servicedata = servicedata + "\"BNO\":\"" + bno + "\""
-            parametercheck = True
-        if uno != "":
-            if parametercheck:
-                servicedata = servicedata + ","
-            servicedata = servicedata + "\"UNO\":\"" + uno + "\""
-            parametercheck = True
-        if bid != "":
-            if parametercheck:
-                servicedata = servicedata + ","
-            servicedata = servicedata + "\"BID\":\"" + bid + "\""
-            parametercheck = True
-        if san != 0:
-            if parametercheck:
-                servicedata = servicedata + ","
-            servicedata = servicedata + "\"SAN\":" + str(san)
-            parametercheck = True
+	# 3.4.5 Bildirim Sorgula
+	def bildirimler(self, uno=None, lno=None, sno=None) -> UTSOffsetIterator:
+		return UTSOffsetIterator(
+			self._connection, f"{ROOT}/bildirim/sorgula/offset", self._criteria(uno=uno, lno=lno, sno=sno)
+		)
 
-        c: UTSConnection = UTSConnection()
-        return c.connect(
-            self._servicepath + "/bildirim/alma/bekleyenler/sorgula",
-            servicedata + "}"
-        )
+	# 3.4.6 Kabul Edilecek Tekil Ürün Sorgula
+	def kabul_edilecekler(self, gkk=None, bno=None, uno=None, bid=None, aim=None) -> UTSOffsetIterator:
+		return UTSOffsetIterator(
+			self._connection,
+			f"{ROOT}/bildirim/alma/bekleyenler/sorgula/offset",
+			self._criteria(gkk=gkk, bno=bno, uno=uno, bid=bid, aim=aim),
+		)
 
-    # Alınmak İstenmeyen Verme Bildirimlerimi Sorgula
-    # Bir kuruma gelen verme bildirimleri, alma yapması beklenen
-    # firma tarafından kabul edilmeyecekse; bu bildirimin artık kuruma gelen verme bildirimleri arasında
-    # görüntülenmemesi için firma tarafından Almak İstemiyorum olarak işaretlenir. Verme bildirimini yapan firma ise
-    # ilgili bildirimindeki tekil ürününün alınmak istenmiyor olarak işaretlenip işaretlenmediğini sorgulayabilir.
-    def alinmakistenmeyenvermebildirimlerimsorgula(self, adt=0, off=""):
-        parametercheck = False
-        servicedata = "{"
-        if adt != 0:
-            servicedata = servicedata + "\"ADT\":" + str(adt)
-            parametercheck = True
-        if off != "":
-            if parametercheck:
-                servicedata = servicedata + ","
-            servicedata = servicedata + "\"OFF\":\"" + off + "\""
+	# 3.4.7 Tekil Ürün Bilgileri ile Kabul Edilecek Tekil Ürün Sorgula
+	def kabul_edilecek_tekil_urun(self, uno, lno=None, sno=None) -> UTSOffsetIterator:
+		return UTSOffsetIterator(
+			self._connection,
+			f"{ROOT}/bildirim/alma/bekleyenler/sorgula/tekilUrun/offset",
+			self._criteria(uno=uno, lno=lno, sno=sno),
+		)
 
-        c: UTSConnection = UTSConnection()
-        return c.connect(
-            self._servicepath + "/almakIstemiyorum/sorgula/alinmakIstenmeyenVermeBildirimlerim",
-            servicedata + "}"
-        )
+	# 3.4.8 Kabul Edilecek Geri Çekilmiş Tekil Ürün Sorgula
+	def kabul_edilecek_geri_cekilmisler(
+		self, gkk=None, bno=None, uno=None, bid=None, aim=None
+	) -> UTSOffsetIterator:
+		return UTSOffsetIterator(
+			self._connection,
+			f"{ROOT}/bildirim/geriCekmeAlma/bekleyenler/offset",
+			self._criteria(gkk=gkk, bno=bno, uno=uno, bid=bid, aim=aim),
+		)
 
-    # Almak İstemediğim Verme Bildirimlerini Sorgula
-    # Firma almak istemiyorum olarak işaretlediği verme bildirimlerini sorgular. Dilerse Almak İstiyorum Olarak İşaretle
-    # servisini kullanarak bildirimi bu listeden çıkarabilir.
-    def almakistemedigimvermebildirimlerisorgula(self, adt=0, off=""):
-        parametercheck = False
-        servicedata = "{"
-        if adt != 0:
-            servicedata = servicedata + "\"ADT\":" + str(adt)
-            parametercheck = True
-        if off != "":
-            if parametercheck:
-                servicedata = servicedata + ","
-            servicedata = servicedata + "\"OFF\":\"" + off + "\""
+	# 3.4.9 Tekil Ürünün Kaynağını Sorgula
+	def tekil_urun_kaynagi(self, uno: str, sno: str):
+		return self._connection.query(f"{ROOT}/tekilUrun/kaynak/sorgula", {"UNO": uno, "SNO": sno}).result
 
-        c: UTSConnection = UTSConnection()
-        return c.connect(
-            self._servicepath + "/almakIstemiyorum/sorgula/almakIstemedigimVermeBildirimlerim",
-            servicedata + "}"
-        )
+	# 3.4.10 Piyasaya Arz Bilgileri Sorgula
+	def piyasaya_arz_bilgisi(self, pab: str, urt: int):
+		return self._connection.query(
+			f"{ROOT}/piyasayaArzBilgisi/sorgula", {"PAB": pab, "URT": int(urt)}
+		).result
 
-    # Bildirim Sorgula
-    # Kurum/firmanın yapmış olduğu bildirimleri sorgular.
-    def bildirimsorgula(self, uno="", lno="", sno="", san=1):
-        parametercheck = False
-        servicedata = "{"
-        if uno != "":
-            servicedata = servicedata + "\"UNO\":\"" + uno + "\""
-            parametercheck = True
-        if lno != "":
-            if parametercheck:
-                servicedata = servicedata + ","
-            servicedata = servicedata + "\"LNO\":\"" + lno + "\""
-            parametercheck = True
-        if sno != "":
-            if parametercheck:
-                servicedata = servicedata + ","
-            servicedata = servicedata + "\"SNO\":\"" + sno + "\","
-            parametercheck = True
-        if san != 1:
-            if parametercheck:
-                servicedata = servicedata + ","
-            servicedata = servicedata + "\"SAN\":" + str(san)
-            parametercheck = True
+	# 3.4.11 Bildirim ve Tekil Ürün Detay Sorgula
+	def bildirim_detay(self, bid: str):
+		return self._connection.query(f"{ROOT}/bildirim/detay/sorgula", {"BID": bid}).result
 
-        if parametercheck:
-            c: UTSConnection = UTSConnection()
-            return c.connect(
-                self._servicepath + "/bildirim/sorgula",
-                servicedata + "}"
-            )
-        else:
-            return ""
+	# 3.4.12 Ayrıntılı Tekil Ürün Sorgulama (SAY: page index from 0, ADT max 250)
+	def ayrintili_tekil_urun(self, page: int = 0, page_size: int = 250, **criteria):
+		payload = self._criteria(**criteria) | {"ADT": min(page_size, 250), "SAY": page}
+		return self._connection.query("/UTS/rest/ayrintiliTekilUrun/sorgula", payload).result
+
+	# 3.4.13 Ayrıntılı Bildirim Sorgulama (deneysel servis)
+	def ayrintili_bildirim(self, page: int = 0, page_size: int = 250, **criteria):
+		payload = self._criteria(**criteria) | {"ADT": min(page_size, 250), "SAY": page}
+		return self._connection.query(f"{ROOT}/ayrintiliBildirim/sorgula", payload).result
+
+	# 3.4.14 Eksik alma bildirimleri
+	def eksik_almalar(self) -> UTSOffsetIterator:
+		return UTSOffsetIterator(self._connection, f"{ROOT}/bildirim/verme/eksikAlma/sorgula/offset")
+
+	def eksik_alma_goruldu(self, bid: str, seen: bool = True):
+		return self._connection.query(
+			f"{ROOT}/bildirim/verme/eksikAlma/gorulmeDurumunuGuncelle",
+			{"BID": bid, "GDR": "GORULDU" if seen else "GORULMEDI"},
+		).result
+
+	# 3.4.15-3.4.18 Almak istemiyorum
+	def almak_istemiyorum(self, bid: str):
+		return self._connection.notify(
+			f"{ROOT}/almakIstemiyorum/almakIstemiyorumOlarakIsaretle", {"BID": bid}
+		).result
+
+	def almak_istiyorum(self, bid: str):
+		return self._connection.notify(
+			f"{ROOT}/almakIstemiyorum/almakIstiyorumOlarakIsaretle", {"BID": bid}
+		).result
+
+	def alinmak_istenmeyen_vermelerim(self, kno=None) -> UTSOffsetIterator:
+		return UTSOffsetIterator(
+			self._connection,
+			f"{ROOT}/almakIstemiyorum/sorgula/alinmakIstenmeyenVermeBildirimlerim",
+			self._criteria(kno=kno),
+		)
+
+	def almak_istemedigim_vermeler(self, kno=None) -> UTSOffsetIterator:
+		return UTSOffsetIterator(
+			self._connection,
+			f"{ROOT}/almakIstemiyorum/sorgula/almakIstemedigimVermeBildirimlerim",
+			self._criteria(kno=kno),
+		)

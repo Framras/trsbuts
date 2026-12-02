@@ -1,31 +1,40 @@
 {
  "actions": [
   {
-   "action": "trsbuts.api.get_all_incomingnotificationsdeclined",
+   "action": "trsbuts.api.sync_pending_incoming",
    "action_type": "Server Action",
-   "group": "\u00dcTS",
-   "label": "Almak \u0130stemedi\u011fim Verme Bildirimleri"
+   "group": "ÜTS",
+   "label": "Kabul Edilecek Tekil Ürünleri Getir"
   },
   {
-   "action": "trsbuts.api.get_all_declinedoutgoingdeliverynotifications",
+   "action": "trsbuts.api.sync_declined_lists",
    "action_type": "Server Action",
-   "group": "\u00dcTS",
-   "label": "Al\u0131nmak \u0130stenmeyen Verme Bildirimlerim"
+   "group": "ÜTS",
+   "label": "Almak İstenmeyen Bildirim Listelerini Getir"
   },
   {
-   "action": "trsbuts.api.get_all_individualproductstobeaccepted",
+   "action": "trsbuts.api.fill_institution_no",
    "action_type": "Server Action",
-   "group": "\u00dcTS",
-   "label": "Kabul Edilecek Tekil \u00dcr\u00fcn Sorgula"
+   "group": "ÜTS",
+   "label": "ÜTS Kurum No'yu Vergi No ile Getir"
   }
  ],
  "autoname": "field:company_name",
- "creation": "2019-11-20 12:59:16.988763",
+ "creation": "2019-11-20 12:00:00.000000",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
   "company_name",
+  "uts_institution_no",
+  "automation",
+  "column_break_roles",
+  "role_manufacturer",
+  "role_importer",
+  "role_distributor",
+  "role_service_provider",
+  "role_healthcare_provider",
+  "role_sales_point",
   "section_uts",
   "systemtoken",
   "column_break_4",
@@ -42,20 +51,71 @@
   {
    "fieldname": "company_name",
    "fieldtype": "Link",
-   "label": "Company",
+   "in_list_view": 1,
+   "label": "Şirket",
    "options": "Company",
+   "reqd": 1,
    "unique": 1
+  },
+  {
+   "description": "Şirketin ÜTS'deki kurum/firma numarası (KRN). Firma sorgulama ile doldurulabilir.",
+   "fieldname": "uts_institution_no",
+   "fieldtype": "Int",
+   "label": "ÜTS Kurum No"
+  },
+  {
+   "default": "1",
+   "fieldname": "automation",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "ERPNext belgelerinden otomatik bildirim"
+  },
+  {
+   "fieldname": "column_break_roles",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "role_manufacturer",
+   "fieldtype": "Check",
+   "label": "Üretici"
+  },
+  {
+   "fieldname": "role_importer",
+   "fieldtype": "Check",
+   "label": "İthalatçı"
+  },
+  {
+   "default": "1",
+   "fieldname": "role_distributor",
+   "fieldtype": "Check",
+   "label": "Bayi / Dağıtıcı"
+  },
+  {
+   "fieldname": "role_service_provider",
+   "fieldtype": "Check",
+   "label": "Tıbbi Hizmet Sağlayıcı"
+  },
+  {
+   "fieldname": "role_healthcare_provider",
+   "fieldtype": "Check",
+   "label": "Sağlık Hizmet Sunucusu (HBYS)"
+  },
+  {
+   "fieldname": "role_sales_point",
+   "fieldtype": "Check",
+   "label": "Satış Merkezi (tüketiciye satış)"
   },
   {
    "collapsible": 1,
    "fieldname": "section_uts",
    "fieldtype": "Section Break",
-   "label": "UTS Settings"
+   "label": "Gerçek Ortam"
   },
   {
    "fieldname": "systemtoken",
-   "fieldtype": "Data",
-   "label": "System Token"
+   "fieldtype": "Password",
+   "label": "Sistem Token",
+   "length": 1000
   },
   {
    "fieldname": "column_break_4",
@@ -64,52 +124,56 @@
   {
    "fieldname": "check_integration",
    "fieldtype": "Button",
-   "label": "Check Integration"
+   "label": "Bağlantıyı Sına"
   },
   {
    "fieldname": "result",
    "fieldtype": "Small Text",
-   "label": "Result",
+   "label": "Sonuç",
    "read_only": 1
   },
   {
    "collapsible": 1,
    "fieldname": "section_utstest",
    "fieldtype": "Section Break",
-   "label": "UTS Test System Settings"
+   "label": "Test Ortamı"
   },
   {
-   "default": "0",
    "fieldname": "usetest",
    "fieldtype": "Check",
-   "label": "Use Test"
+   "label": "Test Ortamını Kullan"
   },
   {
    "fieldname": "testsystemtoken",
-   "fieldtype": "Data",
-   "label": "Test System Token"
-  },
-  {
-   "fieldname": "check_testsystemintegration",
-   "fieldtype": "Button",
-   "label": "Check Test System Integration"
-  },
-  {
-   "fieldname": "testsystemresult",
-   "fieldtype": "Small Text",
-   "label": "Result (Test System)",
-   "read_only": 1
+   "fieldtype": "Password",
+   "label": "Test Sistem Token",
+   "length": 1000
   },
   {
    "fieldname": "column_break_10",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "check_testsystemintegration",
+   "fieldtype": "Button",
+   "label": "Test Bağlantısını Sına"
+  },
+  {
+   "fieldname": "testsystemresult",
+   "fieldtype": "Small Text",
+   "label": "Test Sonucu",
+   "read_only": 1
   }
  ],
+ "is_submittable": 0,
+ "issingle": 0,
+ "istable": 0,
  "links": [],
- "modified": "2022-05-29 13:41:43.852857",
+ "modified": "2026-12-01 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Trsbuts",
  "name": "TR UTS Company Settings",
+ "naming_rule": "By fieldname",
  "owner": "Administrator",
  "permissions": [
   {
@@ -123,19 +187,10 @@
    "role": "System Manager",
    "share": 1,
    "write": 1
-  },
-  {
-   "email": 1,
-   "export": 1,
-   "print": 1,
-   "read": 1,
-   "report": 1,
-   "role": "All",
-   "share": 1
   }
  ],
- "quick_entry": 1,
- "sort_field": "modified",
+ "sort_field": "creation",
  "sort_order": "DESC",
+ "states": [],
  "track_changes": 1
 }

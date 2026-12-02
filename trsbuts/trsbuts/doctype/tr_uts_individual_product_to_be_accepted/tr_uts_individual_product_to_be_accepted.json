@@ -7,6 +7,8 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
+  "notification_kind",
+  "company",
   "gkk",
   "uno",
   "lno",
@@ -26,24 +28,42 @@
  ],
  "fields": [
   {
+   "default": "Verme",
+   "fieldname": "notification_kind",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Bildirim",
+   "options": "Verme\nGeri Çekme Verme",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Şirket",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
    "fieldname": "gkk",
    "fieldtype": "Data",
-   "label": "G\u00f6nderen Kurum Kodu"
+   "label": "Gönderen Kurum Kodu"
   },
   {
    "fieldname": "uno",
    "fieldtype": "Data",
-   "label": "\u00dcr\u00fcn Numaras\u0131"
+   "label": "Ürün Numarası"
   },
   {
    "fieldname": "lno",
    "fieldtype": "Data",
-   "label": "Lot/Batch Numaras\u0131"
+   "label": "Lot/Batch Numarası"
   },
   {
    "fieldname": "sno",
    "fieldtype": "Data",
-   "label": "Seri/S\u0131ra Numaras\u0131"
+   "label": "Seri/Sıra Numarası"
   },
   {
    "fieldname": "adt",
@@ -59,19 +79,18 @@
   {
    "fieldname": "bno",
    "fieldtype": "Data",
-   "label": "Belge Numaras\u0131"
+   "label": "Belge Numarası"
   },
   {
    "fieldname": "bza",
    "fieldtype": "Data",
-   "label": "Bildirim Zaman\u0131"
+   "label": "Bildirim Zamanı"
   },
   {
    "fieldname": "bti",
-   "fieldtype": "Link",
+   "fieldtype": "Data",
    "hidden": 1,
-   "label": "bti",
-   "options": "TR UTS Notification Type"
+   "label": "bti"
   },
   {
    "fetch_from": "bti.description",
@@ -83,12 +102,12 @@
   {
    "fieldname": "uik",
    "fieldtype": "Data",
-   "label": "\u00dcretici/\u0130thalat\u00e7\u0131 Kurum Numaras\u0131"
+   "label": "Üretici/İthalatçı Kurum Numarası"
   },
   {
    "fieldname": "gku",
    "fieldtype": "Data",
-   "label": "G\u00f6nderen Kurum Unvan"
+   "label": "Gönderen Kurum Unvan"
   },
   {
    "fieldname": "mme",
@@ -98,24 +117,24 @@
   {
    "fieldname": "git",
    "fieldtype": "Data",
-   "label": "Ger\u00e7ek \u0130\u015flem Tarihi"
+   "label": "Gerçek İşlem Tarihi"
   },
   {
-   "description": "D\u0131\u015f barkodla yap\u0131lan bildirimlerde d\u0131\u015f barkoda ba\u011fl\u0131 olan alt barkoda ait \u00fcr\u00fcn numaras\u0131/barkod numaras\u0131d\u0131r.",
+   "description": "Dış barkodla yapılan bildirimlerde dış barkoda bağlı olan alt barkoda ait ürün numarası/barkod numarasıdır.",
    "fieldname": "aun",
    "fieldtype": "Data",
-   "label": "Alt \u00dcr\u00fcn Numaras\u0131"
+   "label": "Alt Ürün Numarası"
   },
   {
-   "description": "D\u0131\u015f barkodla yap\u0131lan bildirimlerde d\u0131\u015f barkodun i\u00e7eri\u011findeki \u00fcr\u00fcn say\u0131s\u0131 ile hesaplanan adet miktar\u0131d\u0131r.",
+   "description": "Dış barkodla yapılan bildirimlerde dış barkodun içeriğindeki ürün sayısı ile hesaplanan adet miktarıdır.",
    "fieldname": "aua",
    "fieldtype": "Int",
-   "label": "Alt \u00dcr\u00fcn Adedi"
+   "label": "Alt Ürün Adedi"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2022-05-29 13:40:35.339547",
+ "modified": "2026-12-01 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Trsbuts",
  "name": "TR UTS Individual Product to be Accepted",

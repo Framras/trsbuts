@@ -4,5 +4,6 @@
 # import frappe
 from frappe.model.document import Document
 
+
 class TRUTSSOULossNotificationType(Document):
 	pass

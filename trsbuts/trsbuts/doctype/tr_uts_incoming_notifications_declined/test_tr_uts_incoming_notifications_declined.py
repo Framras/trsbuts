@@ -4,5 +4,6 @@
 # import frappe
 import unittest
 
+
 class TestTRUTSIncomingNotificationsDeclined(unittest.TestCase):
 	pass
