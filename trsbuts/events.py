@@ -25,21 +25,25 @@ def validate_party(doc, method=None):
 		frappe.throw(_("'{0}' profili için ÜTS kurum numarası zorunludur.").format(doc.uts_party_profile))
 
 
-def validate_outgoing(doc, method=None):
-	"""Delivery Note / Sales Invoice: export needs the customs declaration number before submit."""
-	from trsbuts.constants import PartyProfile
-
-	if doc.get("uts_skip") or (doc.doctype == "Sales Invoice" and not doc.get("update_stock")):
+def validate_before_submit(doc, method=None):
+	"""On submit, build every ÜTS payload the document will produce and stop before stock is posted
+	when a field is missing (GBN for export, institution numbers, origin country, production date …)."""
+	if getattr(doc, "_action", None) != "submit":
 		return
-	if not doc.get("customer"):
-		return
-	profile = frappe.db.get_value("Customer", doc.customer, "uts_party_profile")
-	if profile == PartyProfile.FOREIGN and not doc.get("uts_customs_declaration_no") and _has_tracked(doc):
-		frappe.msgprint(_("İhracat ÜTS bildirimi için Gümrük Beyanname No (GBN) gerekir."), alert=True)
+	from trsbuts.UTSNotificationFactory import UTSNotificationFactory
+	from trsbuts.UTSNotificationStrategy.AbstractNotification import UTSPayloadError
 
-
-def _has_tracked(doc) -> bool:
-	from trsbuts.UTSRepository import UTSRepository
-
-	repo = UTSRepository()
-	return any(repo.item_info(r.item_code).tracked for r in doc.get("items") or [])
+	service = UTSMovementService()
+	problems = []
+	for plan in service.plans_for(doc):
+		strategy = UTSNotificationFactory.create(plan.movement_type)
+		if plan.draft or strategy.requires_manual_data:
+			continue
+		movement = service.build_movement(plan)
+		for row in movement.items:
+			try:
+				strategy.build(movement, row)
+			except UTSPayloadError as e:
+				problems.append(_("{0} – {1}: {2}").format(plan.movement_type, row.item_code, e))
+	if problems:
+		frappe.throw("<br>".join(problems), title=_("ÜTS bildirimi için eksik bilgi"))

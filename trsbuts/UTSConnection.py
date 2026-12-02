@@ -16,6 +16,7 @@ from trsbuts.constants import (
 	SETTINGS_DOCTYPE,
 	TEST_SERVER,
 )
+from trsbuts.request_cache import request_cache
 from trsbuts.UTSResponse import UTSError, UTSResponse
 from trsbuts.UTSTransport.AbstractTransport import AbstractTransport
 from trsbuts.UTSTransport.HttpTransport import HttpTransport
@@ -52,7 +53,7 @@ class UTSConnection:
 		if use_test is None:
 			use_test = bool(cint(company_settings.usetest))
 
-		instances = frappe.local.__dict__.setdefault(cls._instances_key, {})
+		instances = request_cache(cls._instances_key)
 		key = (company, use_test)
 		if key not in instances:
 			field = "testsystemtoken" if use_test else "systemtoken"

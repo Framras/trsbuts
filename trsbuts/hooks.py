@@ -31,6 +31,7 @@ doctype_list_js = {
 }
 
 _STOCK_DOCUMENT_EVENTS = {
+	"validate": "trsbuts.events.validate_before_submit",
 	"on_submit": "trsbuts.events.on_submit",
 	"before_cancel": "trsbuts.events.before_cancel",
 }
@@ -38,8 +39,8 @@ _STOCK_DOCUMENT_EVENTS = {
 doc_events = {
 	"Purchase Receipt": _STOCK_DOCUMENT_EVENTS,
 	"Purchase Invoice": _STOCK_DOCUMENT_EVENTS,
-	"Delivery Note": {**_STOCK_DOCUMENT_EVENTS, "validate": "trsbuts.events.validate_outgoing"},
-	"Sales Invoice": {**_STOCK_DOCUMENT_EVENTS, "validate": "trsbuts.events.validate_outgoing"},
+	"Delivery Note": _STOCK_DOCUMENT_EVENTS,
+	"Sales Invoice": _STOCK_DOCUMENT_EVENTS,
 	"Stock Entry": _STOCK_DOCUMENT_EVENTS,
 	"Asset": _STOCK_DOCUMENT_EVENTS,
 	"Customer": {"validate": "trsbuts.events.validate_party"},
