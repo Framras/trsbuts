@@ -1,0 +1,370 @@
+{
+ "TR UTS Notification Type": [
+  {
+   "value": "ALMA",
+   "description": "Alma"
+  },
+  {
+   "value": "GECICI_KULLANIMA_VERME",
+   "description": "Gecici Kullanima Verme"
+  },
+  {
+   "value": "GECICI_KULLANIMA_VERME_IPTAL",
+   "description": "Gecici Kullanima Verme Iptal"
+  },
+  {
+   "value": "GERI_CEKME_ALMA",
+   "description": "Geri Cekme Alma"
+  },
+  {
+   "value": "GERI_CEKME_VERME",
+   "description": "Geri Cekme Verme"
+  },
+  {
+   "value": "GERI_CEKME_VERME_IPTAL",
+   "description": "Geri Cekme Verme Iptal"
+  },
+  {
+   "value": "ENVANTER",
+   "description": "Envanter"
+  },
+  {
+   "value": "ENVANTER_IPTAL",
+   "description": "Envanter Iptal"
+  },
+  {
+   "value": "HASTANIN_VUCUDUNDAN_CIKARMA",
+   "description": "Hastanin Vucudundan Cikarma"
+  },
+  {
+   "value": "HASTANIN_VUCUDUNDAN_CIKARMA_IPTAL",
+   "description": "Hastanin Vucudundan Cikarma Iptal"
+  },
+  {
+   "value": "HEK_ZAYIAT",
+   "description": "Hek Zayiat"
+  },
+  {
+   "value": "HEK_ZAYIAT_IPTAL",
+   "description": "Hek Zayiat Iptal"
+  },
+  {
+   "value": "IHRACAT",
+   "description": "Ihracat"
+  },
+  {
+   "value": "IHRACAT_IPTAL",
+   "description": "Ihracat Iptal"
+  },
+  {
+   "value": "IMHA_BERTARAF",
+   "description": "Imha Bertaraf"
+  },
+  {
+   "value": "IMHA_BERTARAF_IPTAL",
+   "description": "Imha Bertaraf Iptal"
+  },
+  {
+   "value": "ISLAH_DUZELTICI_FAALIYET",
+   "description": "Islah Duzeltici Faaliyet"
+  },
+  {
+   "value": "ISLAH_DUZELTICI_FAALIYET_IPTAL",
+   "description": "Islah Duzeltici Faaliyet Iptal"
+  },
+  {
+   "value": "ITHALAT",
+   "description": "Ithalat"
+  },
+  {
+   "value": "ITHALAT_IPTAL",
+   "description": "Ithalat Iptal"
+  },
+  {
+   "value": "KULLANIM",
+   "description": "Kullanim"
+  },
+  {
+   "value": "KULLANIM_IPTAL",
+   "description": "Kullanim Iptal"
+  },
+  {
+   "value": "KULLANIMDAN_ALMA",
+   "description": "Kullanimdan Alma"
+  },
+  {
+   "value": "KULLANIMDAN_ALMA_IPTAL",
+   "description": "Kullanimdan Alma Iptal"
+  },
+  {
+   "value": "MAHRECINE_IADE_ETME",
+   "description": "Mahrecine Iade Etme"
+  },
+  {
+   "value": "MAHRECINE_IADE_ETME_IPTAL",
+   "description": "Mahrecine Iade Etme Iptal"
+  },
+  {
+   "value": "ODUNC_ALMA",
+   "description": "Odunc Alma"
+  },
+  {
+   "value": "ODUNC_GERI_ALMA",
+   "description": "Odunc Geri Alma"
+  },
+  {
+   "value": "ODUNC_GERI_VERME",
+   "description": "Odunc Geri Verme"
+  },
+  {
+   "value": "ODUNC_GERI_VERME_IPTAL",
+   "description": "Odunc Geri Verme Iptal"
+  },
+  {
+   "value": "ODUNC_VERME",
+   "description": "Odunc Verme"
+  },
+  {
+   "value": "ODUNC_VERME_IPTAL",
+   "description": "Odunc Verme Iptal"
+  },
+  {
+   "value": "STOK",
+   "description": "Stok"
+  },
+  {
+   "value": "STOK_IPTAL",
+   "description": "Stok Iptal"
+  },
+  {
+   "value": "TUKETICIYE_VERME",
+   "description": "Tuketiciye Verme"
+  },
+  {
+   "value": "TUKETICIYE_VERME_IPTAL",
+   "description": "Tuketiciye Verme Iptal"
+  },
+  {
+   "value": "TUKETICIDEN_IADE_ALMA",
+   "description": "Tuketiciden Iade Alma"
+  },
+  {
+   "value": "TUKETICIDEN_IADE_ALMA_IPTAL",
+   "description": "Tuketiciden Iade Alma Iptal"
+  },
+  {
+   "value": "TUKETIM",
+   "description": "Tuketim"
+  },
+  {
+   "value": "TUKETIM_IPTAL",
+   "description": "Tuketim Iptal"
+  },
+  {
+   "value": "URETIM",
+   "description": "Uretim"
+  },
+  {
+   "value": "URETIM_IPTAL",
+   "description": "Uretim Iptal"
+  },
+  {
+   "value": "UTSDE_TANIMSIZ_YERE_VERME",
+   "description": "Utsde Tanimsiz Yere Verme"
+  },
+  {
+   "value": "UTSDE_TANIMSIZ_YERE_VERME_IPTAL",
+   "description": "Utsde Tanimsiz Yere Verme Iptal"
+  },
+  {
+   "value": "UTSDE_TANIMSIZ_YERDEN_IADE_ALMA",
+   "description": "Utsde Tanimsiz Yerden Iade Alma"
+  },
+  {
+   "value": "UTSDE_TANIMSIZ_YERDEN_IADE_ALMA_IPTAL",
+   "description": "Utsde Tanimsiz Yerden Iade Alma Iptal"
+  },
+  {
+   "value": "VERME",
+   "description": "Verme"
+  },
+  {
+   "value": "VERME_IPTAL",
+   "description": "Verme Iptal"
+  },
+  {
+   "value": "YENIDEN_ISLEME",
+   "description": "Yeniden Isleme"
+  },
+  {
+   "value": "YENIDEN_ISLEME_IPTAL",
+   "description": "Yeniden Isleme Iptal"
+  },
+  {
+   "value": "KOZMETIK_FIRMAYA_VERME",
+   "description": "Kozmetik Firmaya Verme"
+  },
+  {
+   "value": "KOZMETIK_FIRMAYA_VERME_IPTAL",
+   "description": "Kozmetik Firmaya Verme Iptal"
+  },
+  {
+   "value": "HIZMET_SUNUM",
+   "description": "Hizmet Sunum"
+  },
+  {
+   "value": "HIZMET_SUNUM_SONLANDIRMA",
+   "description": "Hizmet Sunum Sonlandirma"
+  }
+ ],
+ "TR UTS Notification Status": [
+  {
+   "value": "AKTIF",
+   "description": "Aktif"
+  },
+  {
+   "value": "PASIF",
+   "description": "Pasif"
+  },
+  {
+   "value": "PAB_PASIF",
+   "description": "Pab Pasif"
+  },
+  {
+   "value": "IPTAL",
+   "description": "Iptal"
+  },
+  {
+   "value": "KULLANIMDAN_ALINDI",
+   "description": "Kullanimdan Alindi"
+  },
+  {
+   "value": "VERILDI",
+   "description": "Verildi"
+  },
+  {
+   "value": "ALINDI",
+   "description": "Alindi"
+  },
+  {
+   "value": "TUKETICIDEN_IADE_ALINDI",
+   "description": "Tuketiciden Iade Alindi"
+  },
+  {
+   "value": "UTSDE_TANIMSIZ_YERDEN_IADE_ALINDI",
+   "description": "Utsde Tanimsiz Yerden Iade Alindi"
+  },
+  {
+   "value": "ODUNC_VERME_ALINDI",
+   "description": "Odunc Verme Alindi"
+  },
+  {
+   "value": "ODUNC_GERI_VERME_ALINDI",
+   "description": "Odunc Geri Verme Alindi"
+  }
+ ],
+ "TR UTS Destruction Disposal Notification Type": [
+  {
+   "value": "KURUM_KARARI",
+   "description": "Kurum Karari"
+  },
+  {
+   "value": "GONULLU_GERI_CEKME",
+   "description": "Gonullu Geri Cekme"
+  },
+  {
+   "value": "SON_KULLANMA_TARIHI_GECMIS",
+   "description": "Son Kullanma Tarihi Gecmis"
+  },
+  {
+   "value": "SAHTE_KACAK",
+   "description": "Sahte Kacak"
+  },
+  {
+   "value": "TASIMA_VE_SAKLAMA_KOSULLARI_BOZULMUS",
+   "description": "Tasima Ve Saklama Kosullari Bozulmus"
+  },
+  {
+   "value": "HASTANIN_VUCUDUNDAN_CIKARILMIS",
+   "description": "Hastanin Vucudundan Cikarilmis"
+  },
+  {
+   "value": "DIGER",
+   "description": "Diger"
+  }
+ ],
+ "TR UTS Removal from Patients Body Notification Type": [
+  {
+   "value": "DOKU_UYUMSUZLUGU",
+   "description": "Doku Uyumsuzlugu"
+  },
+  {
+   "value": "GERI_CAGIRMA",
+   "description": "Geri Cagirma"
+  },
+  {
+   "value": "KULLANIM_OMRUNU_DOLDURMASI",
+   "description": "Kullanim Omrunu Doldurmasi"
+  },
+  {
+   "value": "REVIZYON",
+   "description": "Revizyon"
+  },
+  {
+   "value": "DIGER",
+   "description": "Diger"
+  }
+ ],
+ "TR UTS SOU Loss Notification Type": [
+  {
+   "value": "HEK",
+   "description": "Hek"
+  },
+  {
+   "value": "DOGAL_AFET",
+   "description": "Dogal Afet"
+  },
+  {
+   "value": "YANGIN",
+   "description": "Yangin"
+  },
+  {
+   "value": "CALINMA",
+   "description": "Calinma"
+  },
+  {
+   "value": "STOK_DUZELTME",
+   "description": "Stok Duzeltme"
+  },
+  {
+   "value": "DIGER",
+   "description": "Diger"
+  }
+ ],
+ "TR UTS Personal ID Description": [
+  {
+   "value": "TC_KIMLIK_NUMARASI_VAR",
+   "description": "Tc Kimlik Numarasi Var"
+  },
+  {
+   "value": "YABANCI_KIMLIK_NUMARASI_VAR",
+   "description": "Yabanci Kimlik Numarasi Var"
+  },
+  {
+   "value": "PASAPORT_NUMARASI_VAR",
+   "description": "Pasaport Numarasi Var"
+  },
+  {
+   "value": "YUPASS_NUMARASI_VAR",
+   "description": "Yupass Numarasi Var"
+  },
+  {
+   "value": "KIMLIGI_BELIRSIZ",
+   "description": "Kimligi Belirsiz"
+  },
+  {
+   "value": "DIGER",
+   "description": "Diger"
+  }
+ ]
+}

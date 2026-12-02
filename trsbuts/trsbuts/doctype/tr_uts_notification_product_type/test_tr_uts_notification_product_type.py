@@ -4,5 +4,6 @@
 # import frappe
 import unittest
 
+
 class TestTRUTSNotificationProductType(unittest.TestCase):
 	pass

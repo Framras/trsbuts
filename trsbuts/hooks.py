@@ -1,128 +1,53 @@
-# -*- coding: utf-8 -*-
-from __future__ import unicode_literals
-from . import __version__ as app_version
-
 app_name = "trsbuts"
 app_title = "Trsbuts"
 app_publisher = "Framras AS-Izmir"
-app_description = "TR Ministry of Health UTS integration of medical devices, etc for ErpNext"
-app_icon = "octicon octicon-file-directory"
-app_color = "grey"
+app_description = "TR Ministry of Health ÜTS (Ürün Takip Sistemi) integration of medical devices for ERPNext"
 app_email = "bilgi@framras.com.tr"
 app_license = "MIT"
 
-# Includes in <head>
-# ------------------
+required_apps = ["erpnext", "trtaxoffices"]
 
-# include js, css files in header of desk.html
-# app_include_css = "/assets/trsbuts/css/trsbuts.css"
-# app_include_js = "/assets/trsbuts/js/trsbuts.js"
+add_to_apps_screen = [
+	{
+		"name": "trsbuts",
+		"logo": "/assets/trsbuts/images/uts.svg",
+		"title": "ÜTS",
+		"route": "/desk/uts",
+	}
+]
 
-# include js, css files in header of web template
-# web_include_css = "/assets/trsbuts/css/trsbuts.css"
-# web_include_js = "/assets/trsbuts/js/trsbuts.js"
+after_install = "trsbuts.install.after_install"
+after_migrate = "trsbuts.install.after_migrate"
 
-# include js in page
-# page_js = {"page" : "public/js/file.js"}
+doctype_js = {
+	"Batch": "public/js/batch.js",
+	"Customer": "public/js/party.js",
+	"Supplier": "public/js/party.js",
+	"Lead": "public/js/lead.js",
+	"Item": "public/js/item.js",
+}
+doctype_list_js = {
+	"TR UTS Individual Product to be Accepted": "public/js/pending_incoming_list.js",
+}
 
-# include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
-# doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
-# doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
-# doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
+_STOCK_DOCUMENT_EVENTS = {
+	"validate": "trsbuts.events.validate_before_submit",
+	"on_submit": "trsbuts.events.on_submit",
+	"before_cancel": "trsbuts.events.before_cancel",
+}
 
-# Home Pages
-# ----------
+doc_events = {
+	"Purchase Receipt": _STOCK_DOCUMENT_EVENTS,
+	"Purchase Invoice": _STOCK_DOCUMENT_EVENTS,
+	"Delivery Note": _STOCK_DOCUMENT_EVENTS,
+	"Sales Invoice": _STOCK_DOCUMENT_EVENTS,
+	"Stock Entry": _STOCK_DOCUMENT_EVENTS,
+	"Asset": _STOCK_DOCUMENT_EVENTS,
+	"Customer": {"validate": "trsbuts.events.validate_party"},
+	"Supplier": {"validate": "trsbuts.events.validate_party"},
+}
 
-# application home page (will override Website Settings)
-# home_page = "login"
-
-# website user home page (by Role)
-# role_home_page = {
-#	"Role": "home_page"
-# }
-
-# Website user home page (by function)
-# get_website_user_home_page = "trsbuts.utils.get_home_page"
-
-# Generators
-# ----------
-
-# automatically create page for each record of this doctype
-# website_generators = ["Web Page"]
-
-# Installation
-# ------------
-
-# before_install = "trsbuts.install.before_install"
-# after_install = "trsbuts.install.after_install"
-
-# Desk Notifications
-# ------------------
-# See frappe.core.notifications.get_notification_config
-
-# notification_config = "trsbuts.notifications.get_notification_config"
-
-# Permissions
-# -----------
-# Permissions evaluated in scripted ways
-
-# permission_query_conditions = {
-# 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
-# }
-#
-# has_permission = {
-# 	"Event": "frappe.desk.doctype.event.event.has_permission",
-# }
-
-# Document Events
-# ---------------
-# Hook on document methods and events
-
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-#	}
-# }
-
-# Scheduled Tasks
-# ---------------
-
-# scheduler_events = {
-# 	"all": [
-# 		"trsbuts.tasks.all"
-# 	],
-# 	"daily": [
-# 		"trsbuts.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"trsbuts.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"trsbuts.tasks.weekly"
-# 	]
-# 	"monthly": [
-# 		"trsbuts.tasks.monthly"
-# 	]
-# }
-
-# Testing
-# -------
-
-# before_tests = "trsbuts.install.before_tests"
-
-# Overriding Methods
-# ------------------------------
-#
-# override_whitelisted_methods = {
-# 	"frappe.desk.doctype.event.event.get_events": "trsbuts.event.get_events"
-# }
-#
-# each overriding function accepts a `data` argument;
-# generated from the base implementation of the doctype dashboard,
-# along with any modifications made in other Frappe apps
-# override_doctype_dashboards = {
-# 	"Task": "trsbuts.task.get_dashboard_data"
-# }
+scheduler_events = {
+	"hourly": ["trsbuts.tasks.hourly"],
+	"daily": ["trsbuts.tasks.daily"],
+}

@@ -1,0 +1,179 @@
+{
+ "actions": [],
+ "creation": "2026-12-01 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_code",
+  "uno",
+  "lno",
+  "sno",
+  "adt",
+  "udi",
+  "column_break_dates",
+  "urt",
+  "skt",
+  "origin_country",
+  "batch_no",
+  "serial_no",
+  "reference_row",
+  "section_reference",
+  "ref_bid",
+  "sub_products",
+  "section_result",
+  "status",
+  "uts_bid",
+  "message"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Ürün",
+   "options": "Item"
+  },
+  {
+   "columns": 2,
+   "fieldname": "uno",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Ürün Numarası (UNO)"
+  },
+  {
+   "columns": 1,
+   "fieldname": "lno",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Lot/Batch No (LNO)"
+  },
+  {
+   "columns": 1,
+   "fieldname": "sno",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Seri/Sıra No (SNO)"
+  },
+  {
+   "columns": 1,
+   "fieldname": "adt",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Adet (ADT)"
+  },
+  {
+   "fieldname": "udi",
+   "fieldtype": "Data",
+   "label": "Eşsiz Kimlik (UDI)",
+   "length": 255
+  },
+  {
+   "fieldname": "column_break_dates",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "urt",
+   "fieldtype": "Date",
+   "label": "Üretim Tarihi (URT)"
+  },
+  {
+   "fieldname": "skt",
+   "fieldtype": "Date",
+   "label": "Son Kullanma Tarihi (SKT)"
+  },
+  {
+   "fieldname": "origin_country",
+   "fieldtype": "Link",
+   "label": "Menşei Ülke (MEU)",
+   "options": "TR UTS Country"
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "label": "Batch",
+   "options": "Batch"
+  },
+  {
+   "fieldname": "serial_no",
+   "fieldtype": "Link",
+   "label": "Serial No",
+   "options": "Serial No"
+  },
+  {
+   "fieldname": "reference_row",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Kaynak Satır",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_reference",
+   "fieldtype": "Section Break",
+   "label": "Bağlantılı Bildirim / Alt Ürünler"
+  },
+  {
+   "allow_on_submit": 0,
+   "fieldname": "ref_bid",
+   "fieldtype": "Data",
+   "label": "Bağlı Bildirim ID (VBI/GVI/GKI/UTI/TID)"
+  },
+  {
+   "fieldname": "sub_products",
+   "fieldtype": "Code",
+   "label": "Alt Ürünler (SIP/KUS, JSON)",
+   "options": "JSON"
+  },
+  {
+   "fieldname": "section_result",
+   "fieldtype": "Section Break",
+   "label": "ÜTS Sonucu"
+  },
+  {
+   "allow_on_submit": 1,
+   "columns": 1,
+   "default": "Bekliyor",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Durum",
+   "no_copy": 1,
+   "options": "Bekliyor\nGönderildi\nHata\nİptal Edildi",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "columns": 1,
+   "fieldname": "uts_bid",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "ÜTS Bildirim ID",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "message",
+   "fieldtype": "Small Text",
+   "label": "Mesaj",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 0,
+ "issingle": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-01 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Trsbuts",
+ "name": "TR UTS Movement Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}
