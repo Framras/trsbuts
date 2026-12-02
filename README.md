@@ -23,7 +23,8 @@ bench --site <site> install-app trsbuts
 2. **TR UTS Company Settings**: şirket başına sistem token'ı (ÜTS → Kullanıcı → Sistem Kullanıcısı Tanımlama),
    ÜTS kurum numarası ve şirketin rolleri (üretici, ithalatçı, bayi, tıbbi hizmet sağlayıcı, sağlık hizmet sunucusu,
    satış merkezi). Önce *Test Ortamını Kullan* ile deneyin.
-3. **Ürün**: *ÜTS'de Takip Edilir* işaretlenir; ürün numarası (UNO) boşsa GTIN/EAN barkodu kullanılır.
+3. **Ürün**: ERPNext v16'da batch/seri numarası *Stok Ayarları → Activate Serial / Batch No for Item* ile açılır
+   (trsbuts kurulumda bunu bir kez açar). *ÜTS'de Takip Edilir* işaretlenir; ürün numarası (UNO) boşsa GTIN/EAN barkodu kullanılır.
    Ürünler batch ve/veya seri numaralı olmalıdır. Batch'te *Üretici Lot No* ÜTS'ye bildirilen lottur.
 4. **Müşteri / Tedarikçi**: *Vergi No ile ÜTS'de Ara* kurum numarasını getirir. *ÜTS Profili* boşsa kurum no,
    müşteri türü ve adres ülkesine göre belirlenir.
@@ -48,7 +49,8 @@ bench --site <site> install-app trsbuts
 | Varlık (Asset) | Sağlık hizmet sunucusu / tıbbi hizmet sağlayıcı | Envanter (EK-1) |
 | TR UTS Service Contract | Tıbbi hizmet sağlayıcı (EK-3) | Hizmet Sunum / Hizmet Sunum Sonlandırma; sarf için Stok Girişi → Tüketim |
 
-Belge iptal edilince bildirim ÜTS'de iptal edilir (`…/iptal`). Alma ve geri çekme almanın iptali yoktur;
+Belge onaylanırken bildirimler önceden kurulup denetlenir; eksik ÜTS bilgisi (GBN, kurum no, menşei, üretim
+tarihi …) stok kaydı oluşmadan belgeyi durdurur. Belge iptal edilince bildirim ÜTS'de iptal edilir (`…/iptal`). Alma ve geri çekme almanın iptali yoktur;
 ÜTS iptali reddederse ERPNext iptali de durur.
 
 Her bildirim bir **TR UTS Movement** belgesidir: satır başına ÜTS bildirim ID'si, durum ve mesaj tutulur,

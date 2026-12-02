@@ -16,6 +16,7 @@ from trsbuts.constants import (
 	SETTINGS_DOCTYPE,
 	RowStatus,
 )
+from trsbuts.request_cache import request_cache
 
 
 @dataclass(frozen=True)
@@ -72,7 +73,7 @@ class UTSRepository:
 
 	# -- items, batches, serials ---------------------------------------------------------------------
 	def item_info(self, item_code: str) -> ItemInfo:
-		cache = frappe.local.__dict__.setdefault("trsbuts_item_cache", {})
+		cache = request_cache("trsbuts_item_cache")
 		if item_code in cache:
 			return cache[item_code]
 		item = frappe.db.get_value(
@@ -198,7 +199,6 @@ class UTSRepository:
 			return []
 		return frappe.get_all(
 			MOVEMENT_ITEM_DOCTYPE,
-			PENDING_INCOMING_DOCTYPE,
 			filters={"parent": ("in", names), "status": RowStatus.SENT},
 			fields=["parent", "item_code", "batch_no", "serial_no", "uts_bid", "adt"],
 			order_by="idx asc",

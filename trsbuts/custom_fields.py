@@ -252,27 +252,19 @@ CUSTOM_FIELDS = {
 	],
 	"Customer": _party_fields("tax_id"),
 	"Supplier": _party_fields("tax_id"),
+	# MERSİS no, vergi no and vergi dairesi on Lead come from trtaxoffices (a required app).
 	"Lead": [
-		{"fieldname": "mersis_no", "fieldtype": "Data", "label": "MERSİS No", "insert_after": "image"},
-		{"fieldname": "tax_id", "fieldtype": "Data", "label": "Vergi No", "insert_after": "tax_office"},
-		{
-			"fieldname": "tax_office",
-			"fieldtype": "Link",
-			"label": "Vergi Dairesi",
-			"options": "TR Tax Offices",
-			"insert_after": "email_id",
-		},
 		{
 			"fieldname": "tr_uts_organization_no",
 			"fieldtype": "Data",
 			"label": "ÜTS Kurum No",
-			"insert_after": "mersis_no",
+			"insert_after": "tax_id",
 		},
 		{
 			"fieldname": "check_uts_by_tax_id",
 			"fieldtype": "Button",
 			"label": "Vergi No ile ÜTS'de Ara",
-			"insert_after": "tax_id",
+			"insert_after": "tr_uts_organization_no",
 		},
 	],
 	"Country": [

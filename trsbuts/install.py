@@ -22,6 +22,14 @@ DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 
 def after_install():
 	after_migrate()
+	enable_serial_and_batch_numbers()
+
+
+def enable_serial_and_batch_numbers():
+	"""ÜTS tracks units by lot or serial number; ERPNext v16 hides both until this switch is on.
+	Done once at install, so a later deliberate change by the user is not overridden on migrate."""
+	if not frappe.db.get_single_value("Stock Settings", "enable_serial_and_batch_no_for_item"):
+		frappe.db.set_single_value("Stock Settings", "enable_serial_and_batch_no_for_item", 1)
 
 
 def after_migrate():
