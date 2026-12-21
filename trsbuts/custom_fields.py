@@ -280,6 +280,24 @@ CUSTOM_FIELDS = {
 	"Purchase Invoice": _incoming_fields("bill_date"),
 	"Delivery Note": _outgoing_fields("po_date"),
 	"Sales Invoice": _outgoing_fields("po_date"),
+	"Sales Invoice Item": [
+		{
+			"fieldname": "uts_tab",
+			"fieldtype": "Tab Break",
+			"label": "ÜTS",
+			"insert_after": "page_break",
+		},
+		{
+			"fieldname": "uts_ids",
+			"fieldtype": "Small Text",
+			"label": "ÜTS Kimlikleri",
+			"insert_after": "uts_tab",
+			"print_hide": 1,
+			"description": "Kutudan okunan kimlikler, her satıra bir tane: (UNO)…(LNO)…(SNO)…(URT)YYAAGG. "
+			"ILAC_TIBBICIHAZ e-Faturasına olduğu gibi yazılır; boşsa ürün numarası, lot, seri ve üretim "
+			"tarihinden oluşturulur.",
+		},
+	],
 	"Stock Entry": [
 		_section("stock_entry_type", collapsible=0),
 		{

@@ -47,6 +47,9 @@ doc_events = {
 	"Supplier": {"validate": "trsbuts.events.validate_party"},
 }
 
+# e-Fatura of medical devices (ILAC_TIBBICIHAZ): trebelge asks for each row's IDs.
+trebelge_medicine_line_ids = "trsbuts.efatura.line_ids"
+
 scheduler_events = {
 	"hourly": ["trsbuts.tasks.hourly"],
 	"daily": ["trsbuts.tasks.daily"],

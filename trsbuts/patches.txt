@@ -3,3 +3,4 @@
 [post_model_sync]
 trsbuts.patches.v16_0.encrypt_system_tokens
 trsbuts.patches.v16_0.remove_obsolete_doctypes
+trsbuts.patches.v16_0.take_ids_from_trebelge
