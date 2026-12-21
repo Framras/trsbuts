@@ -33,13 +33,15 @@ def _skip(insert_after: str) -> dict:
 
 
 def _party_fields(insert_after: str) -> list[dict]:
+	"""An ÜTS tab right after the tab of `insert_after`. A section would slide past the end of that tab to the
+	next section break, into whichever tab follows (Frappe's meta.sort_fields)."""
 	return [
-		_section(insert_after),
+		{"fieldname": "uts_tab", "fieldtype": "Tab Break", "label": "ÜTS", "insert_after": insert_after},
 		{
 			"fieldname": "uts_institution_no",
 			"fieldtype": "Data",
 			"label": "ÜTS Kurum No",
-			"insert_after": "uts_section",
+			"insert_after": "uts_tab",
 			"length": 20,
 			"description": "ÜTS firma/kurum numarası (KRN).",
 		},
@@ -393,4 +395,11 @@ CUSTOM_FIELDS = {
 }
 
 # Obsolete customizations from earlier trsbuts versions.
-OBSOLETE_CUSTOM_FIELDS = ["Lead-hub_sync_id", "Country-edi_xml_reference_code", "Batch-üts_bilgileri"]
+OBSOLETE_CUSTOM_FIELDS = [
+	"Lead-hub_sync_id",
+	"Country-edi_xml_reference_code",
+	"Batch-üts_bilgileri",
+	# Customer and Supplier: the ÜTS section became the ÜTS tab.
+	"Customer-uts_section",
+	"Supplier-uts_section",
+]
