@@ -65,6 +65,8 @@ Tüm istek/cevaplar (token hariç) **TR UTS Request Log**'a yazılır.
 - Batch: *ÜTS'den Sorgula* tekil ürün, bildirim, askıdaki ve sistem dışına çıkan kayıtlarını getirir.
 - `trsbuts.api.query` / `trsbuts.api.package`: tüm sorgu (3.4) ve paket (3.5) servisleri.
 - `trsbuts.efatura.get_invoice_uts_lines`: e-Fatura *ILAC_TIBBICIHAZ* satırları için UNO/LNO/SNO/URT.
+- `trsbuts.efatura.line_ids`: trebelge'nin `trebelge_medicine_line_ids` kancası; *ILAC_TIBBICIHAZ* e-Faturasında
+  her satırın tıbbi cihaz kimliklerini verir. Satırın *ÜTS Kimlikleri* doluysa onlar yazılır.
 
 ### Bilinen sınırlar
 
