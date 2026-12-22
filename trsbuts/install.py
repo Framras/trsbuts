@@ -16,6 +16,7 @@ from trsbuts.constants import (
 	TEST_SERVER,
 )
 from trsbuts.custom_fields import CUSTOM_FIELDS, OBSOLETE_CUSTOM_FIELDS
+from trsbuts.layout import keep_uts_fields_in_tab
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 
@@ -35,6 +36,7 @@ def enable_serial_and_batch_numbers():
 def after_migrate():
 	create_custom_fields(CUSTOM_FIELDS, ignore_validate=True, update=True)
 	remove_obsolete_custom_fields()
+	keep_uts_fields_in_tab()
 	load_countries()
 	load_code_lists()
 	set_default_settings()

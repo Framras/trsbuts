@@ -11,14 +11,13 @@ from trsbuts.constants import (
 )
 
 
-def _section(insert_after: str, collapsible: int = 1) -> dict:
-	return {
-		"fieldname": "uts_section",
-		"fieldtype": "Section Break",
-		"label": "ÜTS",
-		"insert_after": insert_after,
-		"collapsible": collapsible,
-	}
+def _tab(insert_after: str) -> dict:
+	"""The ÜTS tab, right after the tab of `insert_after`; every trsbuts field of a form hangs under it.
+
+	Not a section: Frappe moves a new section down to the next section break, past the end of the tab, into
+	whichever tab follows (meta.sort_fields). On Item that was Sales, hidden while Allow Sales is off.
+	`insert_after` is a field of ERPNext itself: a tab after another app's field would cut its tab in two."""
+	return {"fieldname": "uts_tab", "fieldtype": "Tab Break", "label": "ÜTS", "insert_after": insert_after}
 
 
 def _skip(insert_after: str) -> dict:
@@ -33,10 +32,8 @@ def _skip(insert_after: str) -> dict:
 
 
 def _party_fields(insert_after: str) -> list[dict]:
-	"""An ÜTS tab right after the tab of `insert_after`. A section would slide past the end of that tab to the
-	next section break, into whichever tab follows (Frappe's meta.sort_fields)."""
 	return [
-		{"fieldname": "uts_tab", "fieldtype": "Tab Break", "label": "ÜTS", "insert_after": insert_after},
+		_tab(insert_after),
 		{
 			"fieldname": "uts_institution_no",
 			"fieldtype": "Data",
@@ -64,12 +61,12 @@ def _party_fields(insert_after: str) -> list[dict]:
 
 def _outgoing_fields(insert_after: str) -> list[dict]:
 	return [
-		_section(insert_after),
+		_tab(insert_after),
 		{
 			"fieldname": "uts_document_no",
 			"fieldtype": "Data",
 			"label": "ÜTS Belge No (BNO)",
-			"insert_after": "uts_section",
+			"insert_after": "uts_tab",
 			"no_copy": 1,
 			"description": "Boşsa belge numarası gönderilir (fatura / irsaliye no da yazılabilir).",
 		},
@@ -100,12 +97,12 @@ def _outgoing_fields(insert_after: str) -> list[dict]:
 
 def _incoming_fields(insert_after: str) -> list[dict]:
 	return [
-		_section(insert_after),
+		_tab(insert_after),
 		{
 			"fieldname": "uts_document_no",
 			"fieldtype": "Data",
 			"label": "ÜTS Belge No",
-			"insert_after": "uts_section",
+			"insert_after": "uts_tab",
 			"no_copy": 1,
 		},
 		{
@@ -142,12 +139,12 @@ def _incoming_fields(insert_after: str) -> list[dict]:
 
 CUSTOM_FIELDS = {
 	"Item": [
-		_section("customs_tariff_number", collapsible=0),
+		_tab("customs_tariff_number"),
 		{
 			"fieldname": "uts_tracked",
 			"fieldtype": "Check",
 			"label": "ÜTS'de Takip Edilir",
-			"insert_after": "uts_section",
+			"insert_after": "uts_tab",
 		},
 		{
 			"fieldname": "uts_product_number",
@@ -182,11 +179,12 @@ CUSTOM_FIELDS = {
 		},
 	],
 	"Batch": [
+		_tab("batch_id"),
 		{
 			"fieldname": "vendor_batch",
 			"fieldtype": "Data",
 			"label": "Üretici Lot No (ÜTS LNO)",
-			"insert_after": "batch_id",
+			"insert_after": "uts_tab",
 			"in_list_view": 1,
 			"in_standard_filter": 1,
 			"description": "ÜTS'ye bu lot numarası bildirilir; boşsa Batch ID kullanılır.",
@@ -198,18 +196,11 @@ CUSTOM_FIELDS = {
 			"insert_after": "vendor_batch",
 		},
 		{
-			"fieldname": "uts_section",
-			"fieldtype": "Section Break",
-			"label": "ÜTS Bilgileri",
-			"insert_after": "produced_qty",
-			"collapsible": 1,
-		},
-		{
 			"fieldname": "individual_product",
 			"fieldtype": "Table",
 			"label": "Tekil Ürün",
 			"options": "TR UTS Individual Product",
-			"insert_after": "uts_section",
+			"insert_after": "check_uts_by_vendor_batch",
 			"read_only": 1,
 		},
 		{
@@ -238,12 +229,12 @@ CUSTOM_FIELDS = {
 		},
 	],
 	"Serial No": [
-		_section("batch_no"),
+		_tab("batch_no"),
 		{
 			"fieldname": "uts_manufacturing_date",
 			"fieldtype": "Date",
 			"label": "Üretim Tarihi (ÜTS URT)",
-			"insert_after": "uts_section",
+			"insert_after": "uts_tab",
 		},
 		{
 			"fieldname": "uts_expiry_date",
@@ -256,11 +247,12 @@ CUSTOM_FIELDS = {
 	"Supplier": _party_fields("tax_id"),
 	# MERSİS no, vergi no and vergi dairesi on Lead come from trtaxoffices (a required app).
 	"Lead": [
+		_tab("unsubscribed"),
 		{
 			"fieldname": "tr_uts_organization_no",
 			"fieldtype": "Data",
 			"label": "ÜTS Kurum No",
-			"insert_after": "tax_id",
+			"insert_after": "uts_tab",
 		},
 		{
 			"fieldname": "check_uts_by_tax_id",
@@ -270,25 +262,21 @@ CUSTOM_FIELDS = {
 		},
 	],
 	"Country": [
+		_tab("code"),
 		{
 			"fieldname": "uts_country",
 			"fieldtype": "Link",
 			"label": "ÜTS Ülke Kodu",
 			"options": COUNTRY_DOCTYPE,
-			"insert_after": "code",
+			"insert_after": "uts_tab",
 		},
 	],
-	"Purchase Receipt": _incoming_fields("supplier_delivery_note"),
-	"Purchase Invoice": _incoming_fields("bill_date"),
+	"Purchase Receipt": _incoming_fields("remarks"),
+	"Purchase Invoice": _incoming_fields("remarks"),
 	"Delivery Note": _outgoing_fields("po_date"),
 	"Sales Invoice": _outgoing_fields("po_date"),
 	"Sales Invoice Item": [
-		{
-			"fieldname": "uts_tab",
-			"fieldtype": "Tab Break",
-			"label": "ÜTS",
-			"insert_after": "page_break",
-		},
+		_tab("page_break"),
 		{
 			"fieldname": "uts_ids",
 			"fieldtype": "Small Text",
@@ -301,13 +289,13 @@ CUSTOM_FIELDS = {
 		},
 	],
 	"Stock Entry": [
-		_section("stock_entry_type", collapsible=0),
+		_tab("is_return"),
 		{
 			"fieldname": "uts_movement_type",
 			"fieldtype": "Select",
 			"label": "ÜTS Bildirimi",
 			"options": "\n" + "\n".join(STOCK_ENTRY_MOVEMENT_TYPES),
-			"insert_after": "uts_section",
+			"insert_after": "uts_tab",
 			"description": "Üretim bildirimi Manufacture amaçlı girişlerden kendiliğinden yapılır.",
 		},
 		{
@@ -370,13 +358,13 @@ CUSTOM_FIELDS = {
 		_skip("uts_service_contract"),
 	],
 	"Asset": [
-		_section("location"),
+		_tab("amended_from"),
 		{
 			"fieldname": "uts_serial_no",
 			"fieldtype": "Link",
 			"label": "Seri No (ÜTS Envanter)",
 			"options": "Serial No",
-			"insert_after": "uts_section",
+			"insert_after": "uts_tab",
 		},
 		{
 			"fieldname": "uts_last_calibration_date",
@@ -399,7 +387,6 @@ OBSOLETE_CUSTOM_FIELDS = [
 	"Lead-hub_sync_id",
 	"Country-edi_xml_reference_code",
 	"Batch-üts_bilgileri",
-	# Customer and Supplier: the ÜTS section became the ÜTS tab.
-	"Customer-uts_section",
-	"Supplier-uts_section",
+	# The ÜTS section of every form became the ÜTS tab.
+	*(f"{doctype}-uts_section" for doctype in CUSTOM_FIELDS),
 ]
