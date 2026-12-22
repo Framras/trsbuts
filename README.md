@@ -29,6 +29,8 @@ bench --site <site> install-app trsbuts
 4. **Müşteri / Tedarikçi**: *Vergi No ile ÜTS'de Ara* kurum numarasını getirir. *ÜTS Profili* boşsa kurum no,
    müşteri türü ve adres ülkesine göre belirlenir.
 
+ÜTS alanları her formda kendi **ÜTS** sekmesindedir (fatura satırında satır formunun sekmesi).
+
 ### Hangi belge hangi bildirimi yapar
 
 | ERPNext | Koşul | ÜTS bildirimi |
